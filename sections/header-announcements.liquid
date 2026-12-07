@@ -1,6 +1,11 @@
 
 
-{% if section.blocks.size > 1 %}
+{% comment %}
+  Owns the global announcement bar and its optional continuous motion.
+  @example
+  <!-- Enable marquee mode for a continuous row of announcement blocks. -->
+{% endcomment %}
+{% if section.blocks.size > 1 and section.settings.presentation != 'marquee' %}
   <script
     src="{{ 'announcement-bar.js' | asset_url }}"
     type="module"
@@ -10,11 +15,47 @@
 
 {% render 'contrast-override', background_color: section.settings.background_color, section_id: section.id %}
 
+{% capture announcements %}
+  {% content_for 'blocks' %}
+{% endcapture %}
+
+{% if announcements != blank %}
 <div class="section-background color-custom-{{ section.id }}"></div>
 <aside
   class="announcement-bar spacing-style section section--{{ section.settings.section_width }} color-custom-{{ section.id }}"
   style="{% render 'spacing-padding', settings: section.settings %}; --border-bottom-width: {{ section.settings.divider_width }}px;{% if section.settings.divider_color != blank %} --color-border: {{ section.settings.divider_color }};{% endif %}"
 >
+  {% if section.settings.presentation == 'marquee' %}
+    <div class="announcement-marquee" style="--announcement-duration: {{ section.settings.speed | times: 8 }}s">
+      {% if section.blocks.size > 1 %}
+        <input class="announcement-marquee__pause visually-hidden" type="checkbox" id="AnnouncementPause-{{ section.id }}">
+        <label class="announcement-marquee__control" for="AnnouncementPause-{{ section.id }}">
+          <span class="visually-hidden">{{ 'accessibility.pause_announcements' | t }}</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path class="announcement-marquee__pause-icon" d="M9 5H6a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1Zm9 0h-3a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1Z"/>
+            <path class="announcement-marquee__play-icon" d="M5 5a1 1 0 0 1 1.5-.86l13 7a1 1 0 0 1 0 1.72l-13 7A1 1 0 0 1 5 19Z"/>
+          </svg>
+        </label>
+      {% endif %}
+      <div class="announcement-marquee__viewport">
+        <div class="announcement-marquee__track">
+          <div class="announcement-marquee__items">
+            {{ announcements }}
+          </div>
+          {% if section.blocks.size > 1 %}
+            <div class="announcement-marquee__items announcement-marquee__items--copy" aria-hidden="true">
+              {% for announcement in section.blocks %}
+                {% assign plain_text = announcement.settings.text | strip_newlines | strip_html | strip %}
+                {% if plain_text != blank %}
+                  {% render 'announcement-marquee-item', announcement: announcement, decorative: true %}
+                {% endif %}
+              {% endfor %}
+            </div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  {% else %}
   {% liquid
     assign autoplay = false
     assign show_arrows = false
@@ -35,12 +76,155 @@
     {% endif %}
 
     <div class="announcement-bar__slides">
-      {% content_for 'blocks' %}
+      {{ announcements }}
     </div>
   </announcement-bar-component>
+  {% endif %}
 </aside>
+{% endif %}
 
 {% stylesheet %}
+  .announcement-marquee {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+  }
+
+  .announcement-marquee__viewport {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    container-type: inline-size;
+  }
+
+  .announcement-marquee__track,
+  .announcement-marquee__items {
+    display: flex;
+    align-items: center;
+  }
+
+  .announcement-marquee__track {
+    inline-size: max-content;
+  }
+
+  .announcement-marquee__items {
+    flex: none;
+    justify-content: space-around;
+    min-inline-size: 100cqw;
+  }
+
+  .announcement-marquee__item {
+    display: inline-flex;
+    align-items: center;
+    gap: clamp(1rem, 2.6vw, 2.5rem);
+    padding-inline: clamp(1rem, 2.6vw, 2.5rem);
+    white-space: nowrap;
+  }
+
+  .announcement-marquee__item a {
+    color: inherit;
+  }
+
+  .announcement-marquee__items:has(> :nth-child(2)) .announcement-marquee__item::after {
+    content: '';
+    inline-size: 4px;
+    block-size: 4px;
+    border-radius: 50%;
+    background: currentColor;
+    opacity: 0.6;
+  }
+
+  .announcement-marquee__control {
+    display: grid;
+    order: 1;
+    flex: none;
+    place-items: center;
+    inline-size: 44px;
+    min-block-size: 24px;
+    cursor: pointer;
+  }
+
+  .announcement-marquee__pause:focus-visible + .announcement-marquee__control {
+    outline: 2px solid currentColor;
+    outline-offset: -2px;
+  }
+
+  .announcement-marquee__play-icon,
+  .announcement-marquee__pause:checked + .announcement-marquee__control .announcement-marquee__pause-icon {
+    display: none;
+  }
+
+  .announcement-marquee__pause:checked + .announcement-marquee__control .announcement-marquee__play-icon {
+    display: initial;
+  }
+
+  .announcement-marquee__track:has(.announcement-marquee__items--copy) {
+    animation: announcement-marquee-scroll var(--announcement-duration) linear infinite;
+  }
+
+  .announcement-marquee__track:not(:has(.announcement-marquee__items--copy)) {
+    inline-size: 100%;
+  }
+
+  .announcement-marquee__track:not(:has(.announcement-marquee__items--copy)) .announcement-marquee__items {
+    inline-size: 100%;
+  }
+
+  .announcement-marquee:dir(rtl) {
+    --announcement-shift: 50%;
+  }
+
+  .announcement-marquee__viewport:hover .announcement-marquee__track {
+    animation-play-state: paused;
+  }
+
+  .announcement-marquee:is(:has(.announcement-marquee__pause:checked), :has(.announcement-marquee__viewport:focus-within)) .announcement-marquee__track {
+    animation: none;
+    inline-size: 100%;
+  }
+
+  .announcement-marquee:is(:has(.announcement-marquee__pause:checked), :has(.announcement-marquee__viewport:focus-within)) .announcement-marquee__items:not(.announcement-marquee__items--copy) {
+    inline-size: 100%;
+    flex-wrap: wrap;
+  }
+
+  .announcement-marquee:is(:has(.announcement-marquee__pause:checked), :has(.announcement-marquee__viewport:focus-within)) .announcement-marquee__items--copy {
+    display: none;
+  }
+
+  .announcement-marquee:is(:has(.announcement-marquee__pause:checked), :has(.announcement-marquee__viewport:focus-within)) .announcement-marquee__item,
+  .announcement-marquee__items > .announcement-marquee__item:only-child {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  @keyframes announcement-marquee-scroll {
+    to { transform: translateX(var(--announcement-shift, -50%)); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .announcement-marquee__track:has(.announcement-marquee__items--copy) {
+      animation: none;
+      inline-size: 100%;
+    }
+
+    .announcement-marquee__items {
+      inline-size: 100%;
+      flex-wrap: wrap;
+    }
+
+    .announcement-marquee__control,
+    .announcement-marquee__pause.visually-hidden,
+    .announcement-marquee__items--copy {
+      display: none;
+    }
+
+    .announcement-marquee__item {
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
+  }
+
   .announcement-bar {
     border-block-end: var(--border-bottom-width) solid var(--color-border);
   }
@@ -140,6 +324,16 @@
     "groups": ["header"]
   },
   "settings": [
+    {
+      "type": "select",
+      "id": "presentation",
+      "label": "t:settings.announcement_presentation",
+      "options": [
+        { "value": "slider", "label": "t:options.announcement_slider" },
+        { "value": "marquee", "label": "t:names.marquee" }
+      ],
+      "default": "slider"
+    },
     {
       "type": "range",
       "id": "speed",

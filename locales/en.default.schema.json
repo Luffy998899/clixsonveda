@@ -254,6 +254,7 @@
     "show_physical_stores_help": "Also list locations marked as a physical storefront that have the product in stock, even when they don't offer pickup."
   },
   "names": {
+    "shop_support_links": "Store support links",
     "column": "Column",
     "product_title": "Product title",
     "custom_liquid": "Custom Liquid",
@@ -423,6 +424,7 @@
     "comparison_slider": "Comparison slider"
   },
   "options": {
+    "announcement_slider": "Slider",
     "above_carousel": "Above carousel",
     "accent": "Accent",
     "all": "All",
@@ -748,6 +750,11 @@
     "below_media": "Below media"
   },
   "settings": {
+    "announcement_presentation": "Announcement layout",
+    "hide_empty_products": "Hide this section when there are no products",
+    "hide_empty_collections": "Hide this section until collections are selected",
+    "shop_support_contact_page": "Contact page",
+    "use_botanical_art": "Use the Clixsonveda botanical image when no media is selected",
     "accordion": "Accordion",
     "account": "Account",
     "actions_display_style": "Menu style",

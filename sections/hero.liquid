@@ -1,5 +1,10 @@
 
 
+{% comment %}
+  Renders the hero media and merchant-editable overlay blocks.
+  @example
+  <!-- Enable the Clixsonveda image setting for the bundled artwork. -->
+{% endcomment %}
 {% liquid
   assign media_count = 0
   assign media_count_mobile = 0
@@ -111,6 +116,11 @@
 
   if section.index == 1
     assign fetch_priority = 'high'
+  endif
+
+  assign use_botanical_art = false
+  if section.settings.use_botanical_art and media_count == 0 and media_count_mobile == 0
+    assign use_botanical_art = true
   endif
 %}
 
@@ -326,7 +336,21 @@
   {{ media_slot_1 }}
   {{ media_slot_2 }}
 
-  {% if media_count == 0 %}
+  {% if use_botanical_art %}
+    <picture class="hero__botanical-art">
+      <source media="(max-width: 749px)" srcset="{{ 'clixsonveda-hero-mobile.jpg' | asset_url }}">
+      <img
+        src="{{ 'clixsonveda-hero-desktop.jpg' | asset_url }}"
+        srcset="{{ 'clixsonveda-hero-medium.jpg' | asset_url }} 1200w, {{ 'clixsonveda-hero-desktop.jpg' | asset_url }} 1920w"
+        sizes="100vw"
+        width="1920"
+        height="740"
+        alt=""
+        fetchpriority="{{ fetch_priority }}"
+        {% unless section.index == 1 %}loading="lazy"{% endunless %}
+      >
+    </picture>
+  {% elsif media_count == 0 %}
     {{ 'hero-apparel-1' | placeholder_svg_tag: 'hero__media' }}
   {%- endif -%}
 {% endcapture %}
@@ -358,7 +382,9 @@
         sizes: sizes
     }}
   {% endif %}
-  {% if media_count == 0 %}
+  {% if use_botanical_art %}
+    <img src="{{ 'clixsonveda-hero-medium.jpg' | asset_url }}" class="hero__media" width="1200" height="462" alt="" loading="lazy">
+  {% elsif media_count == 0 %}
     {{ 'hero-apparel-1' | placeholder_svg_tag: 'hero__media' }}
   {% endif %}
 {% endcapture %}
@@ -461,7 +487,7 @@
 
 <div
   id="Hero-{{ section.id }}"
-  class="hero{% if section.settings.background_color != blank %} color-custom-{{ section.id }}{% endif %}{% if section.blocks.size == 0 and section.settings.section_height == 'auto' %} hero--no-blocks-auto-height{% endif %}{% if section.settings.stack_media_on_mobile %} hero--stack-mobile{% endif %}"
+  class="hero{% if use_botanical_art %} hero--botanical{% endif %}{% if section.settings.background_color != blank %} color-custom-{{ section.id }}{% endif %}{% if section.blocks.size == 0 and section.settings.section_height == 'auto' %} hero--no-blocks-auto-height{% endif %}{% if section.settings.stack_media_on_mobile %} hero--stack-mobile{% endif %}"
   style="
     --hero-border-style: {{ section.settings.border }};
     --hero-border-width: {{ section.settings.border_width }}px;
@@ -477,6 +503,9 @@
   "
   {% if request.visual_preview_mode %}
     data-shopify-visual-preview
+  {% endif %}
+  {% if use_botanical_art and section.settings.section_height == 'auto' %}
+    data-natural-height
   {% endif %}
   {% if section.settings.blurred_reflection and has_only_video == false or has_only_video_mobile == false %}
     data-blur-shadow="true"
@@ -553,6 +582,72 @@
 </div>
 
 {% stylesheet %}
+  .hero--botanical {
+    background-color: var(--color-background);
+  }
+
+  .hero--botanical[data-natural-height] {
+    min-height: clamp(400px, 40vw, 740px);
+  }
+
+  .hero--botanical .hero__media-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero__botanical-art,
+  .hero__botanical-art img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+  }
+
+  @media screen and (min-width: 750px) {
+    .hero--botanical:dir(rtl) .hero__botanical-art img {
+      transform: scaleX(-1);
+    }
+  }
+
+  .hero__botanical-art img {
+    object-fit: cover;
+    object-position: center;
+  }
+
+  .hero--botanical .hero__content-wrapper {
+    grid-column: 2 / 3;
+    max-inline-size: min(44vw, 620px);
+    justify-self: start;
+  }
+
+  .hero--botanical .hero__content-wrapper h1 {
+    font-size: clamp(2.6rem, 4.7vw, 5.25rem);
+    line-height: 1.02;
+    overflow-wrap: anywhere;
+  }
+
+  @media screen and (max-width: 749px) {
+    .hero--botanical[data-natural-height] {
+      min-height: 0;
+    }
+
+    .hero--botanical .hero__container {
+      row-gap: 0;
+      padding-block: 0;
+    }
+
+    .hero--botanical .hero__media-grid {
+      position: relative;
+      grid-row: 1;
+      aspect-ratio: 3 / 2;
+    }
+
+    .hero--botanical .hero__content-wrapper {
+      grid-row: 2;
+      max-inline-size: none;
+      padding-block: 24px 32px;
+    }
+  }
+
   .hero-wrapper {
     --hero-height-offset: 0px;
   }
@@ -805,6 +900,12 @@
     "groups": ["header"]
   },
   "settings": [
+    {
+      "type": "checkbox",
+      "id": "use_botanical_art",
+      "label": "t:settings.use_botanical_art",
+      "default": false
+    },
     {
       "type": "header",
       "content": "t:content.media_1"

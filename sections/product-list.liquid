@@ -2,6 +2,14 @@
 
 {% liquid
   assign max_items = section.settings.max_products
+  assign list_collection = section.settings.collection
+  if section.settings.hide_empty_products and list_collection == blank
+    assign list_collection = collections.all
+  endif
+%}
+
+{% if list_collection.products_count > 0 or request.design_mode or section.settings.hide_empty_products != true %}
+{% liquid
   if section.settings.background_color != blank
     render 'contrast-override', background_color: section.settings.background_color, section_id: section.id
   endif
@@ -26,13 +34,13 @@
   "
 >
   <div class="section-resource-list__header">
-    {%- content_for 'block', type: '_product-list-content', id: 'static-header' -%}
+    {%- content_for 'block', type: '_product-list-content', id: 'static-header', closest.collection: list_collection -%}
   </div>
 
   {% capture list_items %}
-    {% if section.settings.collection != blank and shop.products_count != 0 %}
-      {% paginate section.settings.collection.products by max_items %}
-        {% for product in section.settings.collection.products limit: max_items %}
+    {% if list_collection != blank and shop.products_count != 0 %}
+      {% paginate list_collection.products by max_items %}
+        {% for product in list_collection.products limit: max_items %}
         <div
           class="resource-list__item"
         >
@@ -85,6 +93,7 @@
     {%- content_for 'blocks' -%}
   </div>
 </div>
+{% endif %}
 
 {% schema %}
 {
@@ -105,6 +114,12 @@
     "groups": ["header", "footer"]
   },
   "settings": [
+    {
+      "type": "checkbox",
+      "id": "hide_empty_products",
+      "label": "t:settings.hide_empty_products",
+      "default": false
+    },
     {
       "type": "collection",
       "id": "collection",

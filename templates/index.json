@@ -9,22 +9,22 @@
  */{
   "sections": {
     "hero_jVaWmY": {
-      "type": "section",
+      "type": "hero",
       "settings": {
-        "content_direction": "row",
+        "content_direction": "column",
         "vertical_on_mobile": true,
         "horizontal_alignment": "flex-start",
         "vertical_alignment": "center",
         "horizontal_alignment_flex_direction_column": "flex-start",
         "vertical_alignment_flex_direction_column": "center",
-        "gap": 48,
+        "gap": 0,
         "section_width": "page-width",
-        "section_height": "",
-        "background_media": "none",
+        "section_height": "auto",
         "background_color": "#ffffff",
-        "border": "none",
-        "padding-block-start": 64,
-        "padding-block-end": 64
+        "padding-block-start": 48,
+        "padding-block-end": 48,
+        "use_botanical_art": true,
+        "media_type_1": "image"
       },
       "blocks": {
         "intro": {
@@ -36,7 +36,7 @@
             "vertical_alignment": "center",
             "horizontal_alignment_flex_direction_column": "flex-start",
             "vertical_alignment_flex_direction_column": "center",
-            "gap": 24,
+            "gap": 18,
             "width": "fill",
             "width_mobile": "fill",
             "height": "fit",
@@ -52,7 +52,7 @@
             "text_YLPk4p": {
               "type": "text",
               "settings": {
-                "text": "<h1>Ayurveda for your everyday.</h1>",
+                "text": "<h1>Ayurveda for<br/>every day.</h1>",
                 "text_color": "#111111",
                 "width": "100%",
                 "max_width": "normal",
@@ -77,7 +77,7 @@
             "intro_body": {
               "type": "text",
               "settings": {
-                "text": "<p>Explore ingredients, discover your routine, and make a little space for yourself.</p>",
+                "text": "<p>Explore Ayurvedic essentials for your daily routine.</p>",
                 "text_color": "#111111",
                 "width": "100%",
                 "max_width": "normal",
@@ -102,7 +102,7 @@
             "button_H9gpTf": {
               "type": "button",
               "settings": {
-                "label": "Explore the collection",
+                "label": "Shop Ayurveda",
                 "link": "shopify://collections/all",
                 "open_in_new_tab": false,
                 "style_class": "button",
@@ -137,8 +137,7 @@
             "padding-block-start": 64,
             "padding-block-end": 64,
             "padding-inline-start": 32,
-            "padding-inline-end": 32,
-            "background_color": "#DCEBD5"
+            "padding-inline-end": 32
           },
           "blocks": {
             "ritual_title": {
@@ -195,7 +194,8 @@
           "block_order": [
             "ritual_title",
             "ritual_body"
-          ]
+          ],
+          "disabled": true
         }
       },
       "block_order": [
@@ -242,7 +242,7 @@
               "type": "_product-list-text",
               "name": "t:names.collection_title",
               "settings": {
-                "text": "<h2>Explore the collection</h2>",
+                "text": "<h2>Shop Ayurvedic essentials</h2>",
                 "width": "fit-content",
                 "max_width": "normal",
                 "alignment": "left",
@@ -291,12 +291,11 @@
             "border": "none",
             "border_width": 1,
             "border_opacity": 100,
-            "border_radius": 12,
-            "padding-block-start": 12,
+            "border_radius": 0,
+            "padding-block-start": 0,
             "padding-block-end": 20,
-            "padding-inline-start": 12,
-            "padding-inline-end": 12,
-            "background_color": "#DCEBD5"
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
           },
           "blocks": {
             "product_card_gallery_677WP3": {
@@ -346,7 +345,7 @@
                 "show_sale_price_first": true,
                 "show_installments": false,
                 "show_tax_info": false,
-                "type_preset": "h6",
+                "type_preset": "paragraph",
                 "width": "100%",
                 "alignment": "left",
                 "font": "var(--font-body--family)",
@@ -387,7 +386,8 @@
         "gap": 28,
         "background_color": "{{ settings.color_palette.background }}",
         "padding-block-start": 32,
-        "padding-block-end": 64
+        "padding-block-end": 64,
+        "hide_empty_products": true
       }
     },
     "ritual_note": {
@@ -424,18 +424,18 @@
             "height": "fit",
             "background_media": "none",
             "border": "none",
-            "border_radius": 12,
+            "border_radius": 0,
             "padding-block-start": 40,
             "padding-block-end": 40,
             "padding-inline-start": 24,
             "padding-inline-end": 24,
-            "background_color": "#DCEBD5"
+            "background_color": "#f5f5f5"
           },
           "blocks": {
             "note_title": {
               "type": "text",
               "settings": {
-                "text": "<h2>Get to know your ingredients.</h2>",
+                "text": "<h2>Know what’s in your routine</h2>",
                 "text_color": "#111111",
                 "width": "100%",
                 "max_width": "normal",
@@ -460,7 +460,7 @@
             "note_body": {
               "type": "text",
               "settings": {
-                "text": "<p>Start with what goes into your routine. Find ingredients and usage information on each product page.</p>",
+                "text": "<p>Check the ingredient list and on-pack directions before choosing what to add to your routine.</p>",
                 "text_color": "#111111",
                 "width": "100%",
                 "max_width": "normal",
@@ -488,7 +488,7 @@
                 "label": "Browse products",
                 "link": "shopify://collections/all",
                 "open_in_new_tab": false,
-                "style_class": "button",
+                "style_class": "button-secondary",
                 "width": "fit-content",
                 "width_mobile": "fit-content"
               },
@@ -505,11 +505,194 @@
       "block_order": [
         "ritual_panel"
       ]
+    },
+    "shopping_support": {
+      "type": "section",
+      "blocks": {
+        "support": {
+          "type": "shop-support-links",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "support"
+      ],
+      "settings": {
+        "section_width": "page-width",
+        "gap": 0,
+        "padding-block-start": 0,
+        "padding-block-end": 0
+      }
+    },
+    "shop_by_need": {
+      "type": "collection-list",
+      "blocks": {
+        "collection_heading": {
+          "type": "text",
+          "settings": {
+            "text": "<h2>Shop by need</h2>",
+            "type_preset": "h3"
+          }
+        },
+        "static-collection-card": {
+          "type": "_collection-card",
+          "name": "t:names.collection_card",
+          "static": true,
+          "settings": {
+            "horizontal_alignment": "flex-start",
+            "vertical_alignment": "flex-start",
+            "placement": "below_image",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_radius": 0
+          },
+          "blocks": {
+            "collection-card-image": {
+              "type": "_collection-card-image",
+              "name": "t:names.collection_card_image",
+              "static": true,
+              "settings": {
+                "image_ratio": "square"
+              }
+            },
+            "collection-title": {
+              "type": "collection-title",
+              "name": "t:names.collection_title",
+              "settings": {
+                "type_preset": "rte",
+                "font": "var(--font-body--family)",
+                "font_size": "",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "width": "fit-content",
+                "max_width": "normal",
+                "alignment": "left",
+                "background": true,
+                "background_color": "#ffffff",
+                "padding-block-start": 4,
+                "padding-block-end": 4,
+                "padding-inline-start": 8,
+                "padding-inline-end": 8
+              }
+            }
+          },
+          "block_order": [
+            "collection-title"
+          ]
+        }
+      },
+      "block_order": [
+        "collection_heading"
+      ],
+      "settings": {
+        "hide_empty_collections": true,
+        "layout_type": "grid",
+        "columns": 4,
+        "mobile_columns": "2",
+        "section_width": "page-width",
+        "padding-block-start": 42,
+        "padding-block-end": 20
+      }
+    },
+    "shopping_faq": {
+      "type": "section",
+      "blocks": {
+        "faq_title": {
+          "type": "text",
+          "settings": {
+            "text": "<h2>Frequently asked questions</h2>",
+            "type_preset": "h3"
+          }
+        },
+        "faq_accordion": {
+          "type": "accordion",
+          "settings": {
+            "icon": "plus",
+            "dividers": true,
+            "type_preset": "paragraph"
+          },
+          "blocks": {
+            "ingredients": {
+              "type": "_accordion-row",
+              "settings": {
+                "heading": "Where can I check ingredients and directions?"
+              },
+              "blocks": {
+                "answer": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Start with the product details and check the directions on the packaging before use.</p>"
+                  }
+                }
+              },
+              "block_order": [
+                "answer"
+              ]
+            },
+            "shipping": {
+              "type": "_accordion-row",
+              "settings": {
+                "heading": "Where can I see shipping charges?"
+              },
+              "blocks": {
+                "answer": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Enter your delivery address at checkout to see the shipping options and charges for your order.</p>"
+                  }
+                }
+              },
+              "block_order": [
+                "answer"
+              ]
+            },
+            "order": {
+              "type": "_accordion-row",
+              "settings": {
+                "heading": "Where can I find my order details?"
+              },
+              "blocks": {
+                "answer": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Open the order confirmation email and follow the link to your order status page.</p>"
+                  }
+                }
+              },
+              "block_order": [
+                "answer"
+              ]
+            }
+          },
+          "block_order": [
+            "ingredients",
+            "shipping",
+            "order"
+          ]
+        }
+      },
+      "block_order": [
+        "faq_title",
+        "faq_accordion"
+      ],
+      "settings": {
+        "section_width": "page-width",
+        "content_direction": "column",
+        "gap": 20,
+        "padding-block-start": 0,
+        "padding-block-end": 56
+      }
     }
   },
   "order": [
     "hero_jVaWmY",
+    "shopping_support",
+    "shop_by_need",
     "product_list_fa6P9H",
-    "ritual_note"
+    "ritual_note",
+    "shopping_faq"
   ]
 }

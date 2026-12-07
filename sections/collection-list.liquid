@@ -15,6 +15,7 @@
   endif
 %}
 
+{% if section_collections != blank or request.design_mode or section.settings.hide_empty_collections != true %}
 {% liquid
   if section.settings.background_color != blank
     render 'contrast-override', background_color: section.settings.background_color, section_id: section.id
@@ -78,6 +79,7 @@
     test_id: 'collections-list-grid'
   %}
 </div>
+{% endif %}
 
 {% schema %}
 {
@@ -119,6 +121,12 @@
     "groups": ["header", "footer"]
   },
   "settings": [
+    {
+      "type": "checkbox",
+      "id": "hide_empty_collections",
+      "label": "t:settings.hide_empty_collections",
+      "default": false
+    },
     {
       "type": "collection_list",
       "id": "collection_list",

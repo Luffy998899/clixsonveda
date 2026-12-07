@@ -1,0 +1,79 @@
+{% doc %}
+  Links to published store policies and an optional support page.
+
+  @example
+  Add the store support links block to a section near the top of the homepage.
+{% enddoc %}
+
+{% assign contact_page = block.settings.contact_page | default: pages.contact %}
+{% if shop.shipping_policy.url != blank or shop.refund_policy.url != blank or contact_page.url != blank %}
+  <ul class="shop-support-links list-unstyled" role="list" {{ block.shopify_attributes }}>
+    {% if shop.shipping_policy.url != blank %}
+      <li>
+        <a href="{{ shop.shipping_policy.url | escape }}">
+          {{ 'icon-lucide-truck.svg' | inline_asset_content }}
+          {{ 'content.shop_support_shipping' | t }}
+        </a>
+      </li>
+    {% endif %}
+    {% if shop.refund_policy.url != blank %}
+      <li>
+        <a href="{{ shop.refund_policy.url | escape }}">
+          {{ 'icon-lucide-package-check.svg' | inline_asset_content }}
+          {{ 'content.shop_support_returns' | t }}
+        </a>
+      </li>
+    {% endif %}
+    {% if contact_page.url != blank %}
+      <li>
+        <a href="{{ contact_page.url | escape }}">
+          {{ 'icon-lucide-mail.svg' | inline_asset_content }}
+          {{ 'content.shop_support_contact' | t }}
+        </a>
+      </li>
+    {% endif %}
+  </ul>
+{% elsif request.design_mode %}
+  <p {{ block.shopify_attributes }}>{{ 'content.shop_support_editor' | t }}</p>
+{% endif %}
+
+{% stylesheet %}
+  .shop-support-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0 clamp(16px, 5vw, 80px);
+    inline-size: 100%;
+    margin-block: 0;
+    padding-block: 5px;
+    border-block-end: 1px solid var(--color-border);
+  }
+
+  .shop-support-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-block-size: 44px;
+    color: var(--color-foreground);
+    font-size: var(--font-size--sm);
+  }
+
+  .shop-support-links svg {
+    flex: none;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:names.shop_support_links",
+  "tag": null,
+  "settings": [
+    {
+      "type": "page",
+      "id": "contact_page",
+      "label": "t:settings.shop_support_contact_page"
+    }
+  ],
+  "presets": [{ "name": "t:names.shop_support_links" }]
+}
+{% endschema %}

@@ -9,6 +9,7 @@
  */
 {
   "accessibility": {
+    "pause_announcements": "Pause scrolling announcements",
     "account": "Account",
     "active_filters": "Active filters:",
     "cart": "Cart",
@@ -264,6 +265,11 @@
     "product_total": "Product total",
     "product_badge_sold_out": "Sold out",
     "product_badge_sale": "Sale",
+    "product_badge_best_seller": "Best Seller",
+    "shop_support_shipping": "Shipping policy",
+    "shop_support_returns": "Returns policy",
+    "shop_support_contact": "Contact us",
+    "shop_support_editor": "Publish a store policy or select a contact page to show support links.",
     "product_card_placeholder": "Product title",
     "placeholder_image": "Placeholder image",
     "quantity": "Quantity",

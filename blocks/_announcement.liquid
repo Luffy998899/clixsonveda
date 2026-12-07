@@ -7,6 +7,9 @@
 {%- assign block_index = section.blocks | find_index: 'id', block.id -%}
 
 {%- unless plain_text == '' -%}
+  {% if section.settings.presentation == 'marquee' %}
+    {% render 'announcement-marquee-item', announcement: block %}
+  {% else %}
   <slideshow-slide
     ref="slides[]"
     class="
@@ -44,6 +47,7 @@
       </a>
     {% endif %}
   </slideshow-slide>
+  {% endif %}
 {%- endunless -%}
 
 {% schema %}
