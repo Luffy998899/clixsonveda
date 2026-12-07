@@ -17,33 +17,36 @@
         "announcement_BxgCk9": {
           "type": "_announcement",
           "settings": {
-            "text": "Explore everyday Ayurveda",
+            "text": "Shop Ayurvedic Essentials",
             "font": "var(--font-subheading--family)",
             "font_size": "0.875rem",
             "letter_spacing": "normal",
-            "case": "none"
+            "case": "none",
+            "link": "shopify://collections/all"
           },
           "blocks": {}
         },
         "announcement_ingredients": {
           "type": "_announcement",
           "settings": {
-            "text": "Get to know your ingredients",
+            "text": "About Clixsonveda",
             "font": "var(--font-subheading--family)",
             "font_size": "0.875rem",
             "letter_spacing": "normal",
-            "case": "none"
+            "case": "none",
+            "link": "/#about-clixsonveda"
           },
           "blocks": {}
         },
         "announcement_routine": {
           "type": "_announcement",
           "settings": {
-            "text": "Find your daily ritual",
+            "text": "Order &amp; Delivery Help",
             "font": "var(--font-subheading--family)",
             "font_size": "0.875rem",
             "letter_spacing": "normal",
-            "case": "none"
+            "case": "none",
+            "link": "/#order-help"
           },
           "blocks": {}
         }

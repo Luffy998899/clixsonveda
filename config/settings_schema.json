@@ -15,6 +15,17 @@
         "content": "t:content.manage_store_name"
       },
       {
+        "type": "text",
+        "id": "storefront_name",
+        "label": "t:settings.storefront_name"
+      },
+      {
+        "type": "checkbox",
+        "id": "hide_page_scrollbar",
+        "label": "t:settings.hide_page_scrollbar",
+        "default": false
+      },
+      {
         "type": "image_picker",
         "id": "logo",
         "label": "t:settings.default_logo"

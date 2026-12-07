@@ -1,16 +1,15 @@
 {% doc %}
-  Renders one message in the continuous announcement bar.
+  Renders one message in the announcement bar.
   @param {object} announcement - The announcement block.
-  @param {boolean} [decorative] - Omit editor attributes and links from the repeated copy.
   @example
   {% render 'announcement-marquee-item', announcement: block %}
 {% enddoc %}
 <div
   class="announcement-marquee__item custom-typography{% if announcement.settings.font_size != blank %} custom-font-size{% endif %}{% if announcement.settings.weight != blank %} custom-font-weight{% endif %}"
   style="{% render 'typography-style', settings: announcement.settings, preset: 'custom' %}{% if announcement.settings.text_color != blank %} color: {{ announcement.settings.text_color }};{% endif %}"
-  {% unless decorative %}{{ announcement.shopify_attributes }}{% endunless %}
+  {{ announcement.shopify_attributes }}
 >
-  {% if announcement.settings.link != blank and decorative != true %}
+  {% if announcement.settings.link != blank %}
     <a href="{{ announcement.settings.link | escape }}">{{ announcement.settings.text }}</a>
   {% else %}
     <span>{{ announcement.settings.text }}</span>

@@ -1,5 +1,8 @@
 <!doctype html>
 <html
+  {% if settings.hide_page_scrollbar %}
+    data-hide-page-scrollbar
+  {% endif %}
   {% if request.design_mode %}
     class="shopify-design-mode"
   {% endif %}

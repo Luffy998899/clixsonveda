@@ -4,6 +4,7 @@
   @param {section} section - The section object
   @param {string} children - The children of the section
   @param {string} section_id - The ID of the section
+  @param {string} [section_anchor] - A unique, merchant-provided in-page link destination.
   @param {string} background_color - The background color of the section
 {%- enddoc -%}
 
@@ -22,6 +23,10 @@
 <div class="section-background color-custom-{{ section_id }}"></div>
 <div
   class="section section--{{ section.settings.section_width }} color-custom-{{ section_id }}"
+  {% if section_anchor != blank %}
+    id="{{ section_anchor | escape }}"
+    data-section-anchor
+  {% endif %}
   data-testid="ui-test-section"
 
   {% if request.visual_preview_mode %}
@@ -80,6 +85,10 @@
 </div>
 
 {% stylesheet %}
+  [data-section-anchor] {
+    scroll-margin-block-start: calc(var(--header-group-height, 100px) + 16px);
+  }
+
   .section-wrapper {
     --section-height-offset: 0px;
   }

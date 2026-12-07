@@ -1,0 +1,57 @@
+{% doc %}
+  Renders the links for a built-in footer menu.
+  @param {string} source - One of shop, support, or company.
+  @param {string} item_class - Classes applied to each menu item.
+  @param {object} [contact_page] - An optional merchant-selected contact page.
+  @param {string} [support_email] - The public customer-care email, when configured.
+  @example
+  {% render 'footer-menu-links', source: 'support', item_class: 'menu__item paragraph' %}
+{% enddoc %}
+
+{%- case source -%}
+  {%- when 'shop' -%}
+    <li class="{{ item_class | escape }}">
+      <a href="{{ routes.all_products_collection_url }}">{{ 'content.footer_shop_all' | t }}</a>
+    </li>
+    {% if shop.collections_count > 0 %}
+      <li class="{{ item_class | escape }}">
+        <a href="{{ routes.collections_url }}">{{ 'content.footer_collections' | t }}</a>
+      </li>
+    {% endif %}
+    <li class="{{ item_class | escape }}">
+      <a href="{{ routes.root_url }}#ingredients">{{ 'content.footer_ingredient_guide' | t }}</a>
+    </li>
+
+  {%- when 'support' -%}
+    {% assign contact = contact_page | default: pages.contact %}
+    {% if contact.url != blank %}
+      <li class="{{ item_class | escape }}">
+        <a href="{{ contact.url | escape }}">{{ 'content.shop_support_contact' | t }}</a>
+      </li>
+    {% endif %}
+    {% if support_email != blank %}
+      <li class="{{ item_class | escape }}">
+        <a href="mailto:{{ support_email | escape }}">{{ support_email | escape }}</a>
+      </li>
+    {% endif %}
+    <li class="{{ item_class | escape }}">
+      <a href="{{ routes.root_url }}#order-help">{{ 'content.footer_order_help' | t }}</a>
+    </li>
+    {% if shop.customer_accounts_enabled %}
+      <li class="{{ item_class | escape }}">
+        <a href="{{ routes.account_url }}">{{ 'content.footer_my_orders' | t }}</a>
+      </li>
+    {% endif %}
+
+  {%- when 'company' -%}
+    <li class="{{ item_class | escape }}">
+      <a href="{{ routes.root_url }}#about-clixsonveda">{{ 'content.footer_about_us' | t }}</a>
+    </li>
+    {% for policy in shop.policies %}
+      {% if policy.url != blank and policy.title != blank %}
+        <li class="{{ item_class | escape }}">
+          <a href="{{ policy.url | escape }}">{{ policy.title | escape }}</a>
+        </li>
+      {% endif %}
+    {% endfor %}
+{%- endcase -%}

@@ -20,7 +20,9 @@
     endif
   endif
 
-  assign alt_text_fallback = 'accessibility.home_logo_alt' | t: store_name: shop.name
+  assign storefront_name = settings.storefront_name | default: shop.name
+  assign alt_text_fallback = 'accessibility.home_logo_alt' | t: store_name: storefront_name
+  assign fallback_wordmark = storefront_name | escape
 %}
 
 {% comment %}
@@ -62,7 +64,7 @@
       class: 'header-logo__image',
       height: settings.logo_height,
       alt_text_fallback: alt_text_fallback,
-      text_fallback: shop.name,
+      text_fallback: fallback_wordmark,
       style: logo_style
     %}
   </span>

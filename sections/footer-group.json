@@ -52,7 +52,7 @@
             "text_LWt8Pz": {
               "type": "text",
               "settings": {
-                "text": "<h2>A little more Ayurveda in your inbox.</h2>",
+                "text": "<h2>Clixsonveda updates</h2>",
                 "width": "100%",
                 "max_width": "normal",
                 "alignment": "left",
@@ -76,7 +76,7 @@
             "text_f9CFLH": {
               "type": "text",
               "settings": {
-                "text": "<p>Join our newsletter for new arrivals and updates.</p>",
+                "text": "<p>Get emails about new products and availability.</p>",
                 "width": "100%",
                 "max_width": "normal",
                 "alignment": "left",
@@ -139,8 +139,8 @@
         "section_width": "page-width",
         "gap": 32,
         "background_color": "#ffffff",
-        "padding-block-start": 48,
-        "padding-block-end": 48
+        "padding-block-start": 36,
+        "padding-block-end": 36
       }
     },
     "footer_utilities_jLGE8U": {
@@ -149,7 +149,7 @@
         "footer_copyright_jweRK8": {
           "type": "footer-copyright",
           "settings": {
-            "show_powered_by": true,
+            "show_powered_by": false,
             "font_size": "0.75rem",
             "case": "none"
           },
@@ -161,7 +161,8 @@
             "font_size": "0.75rem",
             "case": "none"
           },
-          "blocks": {}
+          "blocks": {},
+          "disabled": true
         },
         "social_links_Ew63Kq": {
           "type": "social-links",
@@ -186,14 +187,114 @@
         "gap": 24,
         "divider_thickness": 1,
         "divider_color": "{{ settings.color_palette.color2 }}",
-        "background_color": "#ffffff",
+        "background_color": "#f5f5f5",
         "padding-block-start": 20,
-        "padding-block-end": 48
+        "padding-block-end": 20
       }
+    },
+    "footer_store_links": {
+      "type": "footer",
+      "settings": {
+        "section_width": "page-width",
+        "gap": 30,
+        "background_color": "#f5f5f5",
+        "padding-block-start": 42,
+        "padding-block-end": 38
+      },
+      "blocks": {
+        "footer_brand": {
+          "type": "group",
+          "settings": {
+            "content_direction": "column",
+            "vertical_on_mobile": true,
+            "horizontal_alignment_flex_direction_column": "flex-start",
+            "vertical_alignment_flex_direction_column": "flex-start",
+            "width": "fill",
+            "width_mobile": "fill",
+            "height": "fit",
+            "gap": 12
+          },
+          "blocks": {
+            "brand_title": {
+              "type": "text",
+              "settings": {
+                "text": "<h2>Clixsonveda</h2>",
+                "type_preset": "h4",
+                "width": "100%",
+                "max_width": "normal",
+                "alignment": "left"
+              }
+            },
+            "brand_intro": {
+              "type": "text",
+              "settings": {
+                "text": "<p>Ayurvedic products for everyday routines, with guidance on what to check before choosing.</p>",
+                "type_preset": "rte",
+                "width": "100%",
+                "max_width": "normal",
+                "alignment": "left"
+              }
+            },
+            "payment_methods": {
+              "type": "payment-icons",
+              "settings": {
+                "horizontal_alignment": "flex-start",
+                "gap": 6,
+                "padding-block-start": 4
+              }
+            }
+          },
+          "block_order": [
+            "brand_title",
+            "brand_intro",
+            "payment_methods"
+          ]
+        },
+        "footer_shop": {
+          "type": "menu",
+          "settings": {
+            "heading": "Shop",
+            "menu_source": "shop",
+            "heading_preset": "h5",
+            "link_preset": "paragraph",
+            "menu_spacing": 10,
+            "show_as_accordion": false
+          }
+        },
+        "footer_support": {
+          "type": "menu",
+          "settings": {
+            "heading": "Customer Care",
+            "menu_source": "support",
+            "heading_preset": "h5",
+            "link_preset": "paragraph",
+            "menu_spacing": 10,
+            "show_as_accordion": false
+          }
+        },
+        "footer_company": {
+          "type": "menu",
+          "settings": {
+            "heading": "About & Policies",
+            "menu_source": "company",
+            "heading_preset": "h5",
+            "link_preset": "paragraph",
+            "menu_spacing": 10,
+            "show_as_accordion": false
+          }
+        }
+      },
+      "block_order": [
+        "footer_brand",
+        "footer_shop",
+        "footer_support",
+        "footer_company"
+      ]
     }
   },
   "order": [
     "footer_m9NzUG",
+    "footer_store_links",
     "footer_utilities_jLGE8U"
   ]
 }

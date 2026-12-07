@@ -6,8 +6,22 @@
 {% enddoc %}
 
 {% assign contact_page = block.settings.contact_page | default: pages.contact %}
-{% if shop.shipping_policy.url != blank or shop.refund_policy.url != blank or contact_page.url != blank %}
+{% if block.settings.show_home_guides or shop.shipping_policy.url != blank or shop.refund_policy.url != blank or contact_page.url != blank %}
   <ul class="shop-support-links list-unstyled" role="list" {{ block.shopify_attributes }}>
+    {% if block.settings.show_home_guides %}
+      <li>
+        <a href="{{ routes.root_url }}#ingredients">
+          {{ 'icon-lucide-leaf.svg' | inline_asset_content }}
+          {{ 'content.footer_ingredient_guide' | t }}
+        </a>
+      </li>
+      <li>
+        <a href="{{ routes.root_url }}#order-help">
+          {{ 'icon-lucide-package-check.svg' | inline_asset_content }}
+          {{ 'content.footer_order_help' | t }}
+        </a>
+      </li>
+    {% endif %}
     {% if shop.shipping_policy.url != blank %}
       <li>
         <a href="{{ shop.shipping_policy.url | escape }}">
@@ -45,7 +59,7 @@
     gap: 0 clamp(16px, 5vw, 80px);
     inline-size: 100%;
     margin-block: 0;
-    padding-block: 5px;
+    padding-block: 12px;
     border-block-end: 1px solid var(--color-border);
   }
 
@@ -68,6 +82,12 @@
   "name": "t:names.shop_support_links",
   "tag": null,
   "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_home_guides",
+      "label": "t:settings.show_home_guides",
+      "default": false
+    },
     {
       "type": "page",
       "id": "contact_page",

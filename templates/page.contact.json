@@ -93,7 +93,7 @@
               "type": "contact-form-submit-button",
               "static": true,
               "settings": {
-                "label": "Submit",
+                "label": "Send message",
                 "style_class": "button",
                 "width": "fit-content",
                 "custom_width": 100,
@@ -104,9 +104,20 @@
             }
           },
           "block_order": []
+        },
+        "contact_intro": {
+          "type": "text",
+          "settings": {
+            "text": "<p>For product questions, delivery updates or help with an existing order, send us a message. Include your order number if you have one.</p>",
+            "type_preset": "rte",
+            "width": "100%",
+            "max_width": "normal",
+            "alignment": "center"
+          }
         }
       },
       "block_order": [
+        "contact_intro",
         "contact_form_UwiCkQ"
       ],
       "name": "t:names.contact_form",

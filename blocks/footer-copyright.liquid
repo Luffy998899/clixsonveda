@@ -1,5 +1,6 @@
 
 {% assign block_settings = block.settings %}
+{% assign storefront_name = settings.storefront_name | default: shop.name | escape %}
 <div
   class="
     footer-utilities__group-copyright
@@ -14,7 +15,7 @@
 >
   <span class="footer-utilities__text">
     &copy; {{ 'now' | date: '%Y' }}
-    {{ shop.name | link_to: routes.root_url -}}
+    {{ storefront_name | link_to: routes.root_url -}}
     {%- if block_settings.show_powered_by -%}
       , {{ powered_by_link }}
     {%- endif -%}

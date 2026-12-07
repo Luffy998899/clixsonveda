@@ -1804,6 +1804,16 @@ slideshow-component:focus-within > slideshow-container[animate-arrows] > slidesh
 
 /* Global scrollbar styles */
 
+html[data-hide-page-scrollbar],
+html[data-hide-page-scrollbar] .page-wrapper {
+  scrollbar-width: none;
+}
+
+html[data-hide-page-scrollbar]::-webkit-scrollbar,
+html[data-hide-page-scrollbar] .page-wrapper::-webkit-scrollbar {
+  display: none;
+}
+
 /* Webkit browsers */
 ::-webkit-scrollbar {
   width: 20px;

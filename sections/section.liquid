@@ -1,5 +1,11 @@
 
 
+{% comment %}
+  Renders a merchant-composed content section and optional destination for in-page links.
+  @example
+  <!-- Set the anchor to order-help for links to the FAQ section. -->
+{% endcomment %}
+{% assign section_anchor = section.settings.anchor | handleize %}
 {% capture children %}
   {% content_for 'blocks' %}
 {% endcapture %}
@@ -8,6 +14,7 @@
   section: section,
   children: children,
   section_id: section.id,
+  section_anchor: section_anchor,
   background_color: section.settings.background_color
 %}
 
@@ -30,6 +37,12 @@
     "groups": ["header"]
   },
   "settings": [
+    {
+      "type": "text",
+      "id": "anchor",
+      "label": "t:settings.section_anchor",
+      "info": "t:content.section_anchor"
+    },
     {
       "type": "header",
       "content": "t:content.layout"

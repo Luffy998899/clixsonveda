@@ -33,6 +33,7 @@
     "text": "Text"
   },
   "content": {
+    "section_anchor": "Use a different anchor for each section on this page. Update links if you change it.",
     "visible_if_collection_has_more_products": "Visible if collection has more products than shown",
     "advanced": "Advanced",
     "appearance": "Appearance",
@@ -424,6 +425,10 @@
     "comparison_slider": "Comparison slider"
   },
   "options": {
+    "footer_selected_menu": "Shopify menu",
+    "footer_shop_menu": "Store links",
+    "footer_support_menu": "Customer care links",
+    "footer_company_menu": "About and policy links",
     "announcement_slider": "Slider",
     "above_carousel": "Above carousel",
     "accent": "Accent",
@@ -750,6 +755,12 @@
     "below_media": "Below media"
   },
   "settings": {
+    "storefront_name": "Storefront display name",
+    "hide_page_scrollbar": "Hide the storefront scrollbar",
+    "section_anchor": "Section link anchor",
+    "footer_menu_source": "Menu source",
+    "footer_support_email": "Public customer care email",
+    "show_home_guides": "Show links to the homepage guide and FAQs",
     "announcement_presentation": "Announcement layout",
     "hide_empty_products": "Hide this section when there are no products",
     "hide_empty_collections": "Hide this section until collections are selected",

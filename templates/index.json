@@ -399,14 +399,15 @@
         "vertical_alignment": "center",
         "horizontal_alignment_flex_direction_column": "flex-start",
         "vertical_alignment_flex_direction_column": "center",
-        "gap": 32,
+        "gap": 18,
         "section_width": "page-width",
         "section_height": "",
         "background_media": "none",
         "background_color": "#ffffff",
         "border": "none",
-        "padding-block-start": 0,
-        "padding-block-end": 64
+        "padding-block-start": 54,
+        "padding-block-end": 56,
+        "anchor": "ingredients"
       },
       "blocks": {
         "ritual_panel": {
@@ -418,24 +419,24 @@
             "vertical_alignment": "center",
             "horizontal_alignment_flex_direction_column": "flex-start",
             "vertical_alignment_flex_direction_column": "center",
-            "gap": 24,
+            "gap": 10,
             "width": "fill",
             "width_mobile": "fill",
             "height": "fit",
             "background_media": "none",
             "border": "none",
             "border_radius": 0,
-            "padding-block-start": 40,
-            "padding-block-end": 40,
-            "padding-inline-start": 24,
-            "padding-inline-end": 24,
-            "background_color": "#f5f5f5"
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0,
+            "background_color": "#ffffff"
           },
           "blocks": {
             "note_title": {
               "type": "text",
               "settings": {
-                "text": "<h2>Know what’s in your routine</h2>",
+                "text": "<h2>What to look for on the label</h2>",
                 "text_color": "#111111",
                 "width": "100%",
                 "max_width": "normal",
@@ -460,7 +461,7 @@
             "note_body": {
               "type": "text",
               "settings": {
-                "text": "<p>Check the ingredient list and on-pack directions before choosing what to add to your routine.</p>",
+                "text": "<p>Use these three details to compare products before you buy.</p>",
                 "text_color": "#111111",
                 "width": "100%",
                 "max_width": "normal",
@@ -492,7 +493,8 @@
                 "width": "fit-content",
                 "width_mobile": "fit-content"
               },
-              "blocks": {}
+              "blocks": {},
+              "disabled": true
             }
           },
           "block_order": [
@@ -500,10 +502,165 @@
             "note_body",
             "note_button"
           ]
+        },
+        "ingredient_cards": {
+          "type": "group",
+          "settings": {
+            "content_direction": "row",
+            "vertical_on_mobile": true,
+            "horizontal_alignment_flex_direction_column": "flex-start",
+            "vertical_alignment_flex_direction_column": "flex-start",
+            "width": "fill",
+            "width_mobile": "fill",
+            "height": "fit",
+            "gap": 12,
+            "horizontal_alignment": "flex-start",
+            "vertical_alignment": "flex-start"
+          },
+          "blocks": {
+            "ingredients": {
+              "type": "group",
+              "settings": {
+                "content_direction": "column",
+                "vertical_on_mobile": true,
+                "horizontal_alignment_flex_direction_column": "flex-start",
+                "vertical_alignment_flex_direction_column": "flex-start",
+                "width": "fill",
+                "width_mobile": "fill",
+                "height": "fit",
+                "gap": 12,
+                "background_color": "#f5f5f5",
+                "padding-block-start": 22,
+                "padding-block-end": 22,
+                "padding-inline-start": 20,
+                "padding-inline-end": 20
+              },
+              "blocks": {
+                "title": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<h3>Ingredients</h3>",
+                    "type_preset": "h5",
+                    "width": "100%",
+                    "max_width": "normal",
+                    "alignment": "left"
+                  }
+                },
+                "description": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Read the full list, including any added ingredients and allergen information on the label.</p>",
+                    "type_preset": "rte",
+                    "width": "100%",
+                    "max_width": "normal",
+                    "alignment": "left"
+                  }
+                }
+              },
+              "block_order": [
+                "title",
+                "description"
+              ]
+            },
+            "serving": {
+              "type": "group",
+              "settings": {
+                "content_direction": "column",
+                "vertical_on_mobile": true,
+                "horizontal_alignment_flex_direction_column": "flex-start",
+                "vertical_alignment_flex_direction_column": "flex-start",
+                "width": "fill",
+                "width_mobile": "fill",
+                "height": "fit",
+                "gap": 12,
+                "background_color": "#f5f5f5",
+                "padding-block-start": 22,
+                "padding-block-end": 22,
+                "padding-inline-start": 20,
+                "padding-inline-end": 20
+              },
+              "blocks": {
+                "title": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<h3>Directions</h3>",
+                    "type_preset": "h5",
+                    "width": "100%",
+                    "max_width": "normal",
+                    "alignment": "left"
+                  }
+                },
+                "description": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Check the suggested serving size, frequency and any instructions before use.</p>",
+                    "type_preset": "rte",
+                    "width": "100%",
+                    "max_width": "normal",
+                    "alignment": "left"
+                  }
+                }
+              },
+              "block_order": [
+                "title",
+                "description"
+              ]
+            },
+            "pack": {
+              "type": "group",
+              "settings": {
+                "content_direction": "column",
+                "vertical_on_mobile": true,
+                "horizontal_alignment_flex_direction_column": "flex-start",
+                "vertical_alignment_flex_direction_column": "flex-start",
+                "width": "fill",
+                "width_mobile": "fill",
+                "height": "fit",
+                "gap": 12,
+                "background_color": "#f5f5f5",
+                "padding-block-start": 22,
+                "padding-block-end": 22,
+                "padding-inline-start": 20,
+                "padding-inline-end": 20
+              },
+              "blocks": {
+                "title": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<h3>Pack details</h3>",
+                    "type_preset": "h5",
+                    "width": "100%",
+                    "max_width": "normal",
+                    "alignment": "left"
+                  }
+                },
+                "description": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Compare the net quantity and check the storage instructions and expiry date on the pack.</p>",
+                    "type_preset": "rte",
+                    "width": "100%",
+                    "max_width": "normal",
+                    "alignment": "left"
+                  }
+                }
+              },
+              "block_order": [
+                "title",
+                "description"
+              ]
+            }
+          },
+          "block_order": [
+            "ingredients",
+            "serving",
+            "pack"
+          ]
         }
       },
       "block_order": [
-        "ritual_panel"
+        "ritual_panel",
+        "ingredient_cards"
       ]
     },
     "shopping_support": {
@@ -511,7 +668,9 @@
       "blocks": {
         "support": {
           "type": "shop-support-links",
-          "settings": {}
+          "settings": {
+            "show_home_guides": true
+          }
         }
       },
       "block_order": [
@@ -603,7 +762,7 @@
         "faq_title": {
           "type": "text",
           "settings": {
-            "text": "<h2>Frequently asked questions</h2>",
+            "text": "<h2>Order and delivery help</h2>",
             "type_preset": "h3"
           }
         },
@@ -652,13 +811,34 @@
             "order": {
               "type": "_accordion-row",
               "settings": {
-                "heading": "Where can I find my order details?"
+                "heading": "How do I track my order?"
               },
               "blocks": {
                 "answer": {
                   "type": "text",
                   "settings": {
-                    "text": "<p>Open the order confirmation email and follow the link to your order status page.</p>"
+                    "text": "<p>Open your order confirmation email and follow the link to the order status page. When tracking is available, it appears there.</p>"
+                  }
+                }
+              },
+              "block_order": [
+                "answer"
+              ]
+            },
+            "returns": {
+              "type": "_accordion-row",
+              "settings": {
+                "heading": "How do I request help with a return?"
+              },
+              "blocks": {
+                "answer": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Check the store’s return policy for eligibility and instructions. If you need help with a specific order, use the customer-care links below and include your order number.</p>",
+                    "type_preset": "rte",
+                    "width": "100%",
+                    "max_width": "normal",
+                    "alignment": "left"
                   }
                 }
               },
@@ -668,9 +848,10 @@
             }
           },
           "block_order": [
-            "ingredients",
+            "order",
             "shipping",
-            "order"
+            "returns",
+            "ingredients"
           ]
         }
       },
@@ -681,10 +862,101 @@
       "settings": {
         "section_width": "page-width",
         "content_direction": "column",
-        "gap": 20,
-        "padding-block-start": 0,
-        "padding-block-end": 56
+        "gap": 16,
+        "padding-block-start": 22,
+        "padding-block-end": 58,
+        "anchor": "order-help"
       }
+    },
+    "about_clixsonveda": {
+      "type": "section",
+      "settings": {
+        "content_direction": "row",
+        "vertical_on_mobile": true,
+        "horizontal_alignment_flex_direction_column": "flex-start",
+        "vertical_alignment_flex_direction_column": "flex-start",
+        "section_width": "page-width",
+        "gap": 30,
+        "anchor": "about-clixsonveda",
+        "horizontal_alignment": "space-between",
+        "vertical_alignment": "flex-start",
+        "background_color": "#f5f5f5",
+        "padding-block-start": 58,
+        "padding-block-end": 58
+      },
+      "blocks": {
+        "story_title": {
+          "type": "group",
+          "settings": {
+            "content_direction": "column",
+            "vertical_on_mobile": true,
+            "horizontal_alignment_flex_direction_column": "flex-start",
+            "vertical_alignment_flex_direction_column": "flex-start",
+            "width": "fill",
+            "width_mobile": "fill",
+            "height": "fit",
+            "gap": 12
+          },
+          "blocks": {
+            "heading": {
+              "type": "text",
+              "settings": {
+                "text": "<h2>About Clixsonveda</h2>",
+                "type_preset": "h2",
+                "width": "100%",
+                "max_width": "normal",
+                "alignment": "left"
+              }
+            }
+          },
+          "block_order": [
+            "heading"
+          ]
+        },
+        "story_content": {
+          "type": "group",
+          "settings": {
+            "content_direction": "column",
+            "vertical_on_mobile": true,
+            "horizontal_alignment_flex_direction_column": "flex-start",
+            "vertical_alignment_flex_direction_column": "flex-start",
+            "width": "fill",
+            "width_mobile": "fill",
+            "height": "fit",
+            "gap": 12
+          },
+          "blocks": {
+            "story": {
+              "type": "text",
+              "settings": {
+                "text": "<p>Clixsonveda is an Ayurvedic wellness store for everyday routines. Our focus is on helping you understand what’s in a product and how it fits into your day.</p><p>Before you choose a product, take a look at its ingredients, pack size and directions. For questions about an order, use the customer-care links below.</p>",
+                "type_preset": "rte",
+                "width": "100%",
+                "max_width": "normal",
+                "alignment": "left"
+              }
+            },
+            "guide": {
+              "type": "button",
+              "settings": {
+                "label": "Explore the ingredient guide",
+                "link": "/#ingredients",
+                "style_class": "button-unstyled",
+                "width": "fit-content",
+                "width_mobile": "fit-content"
+              }
+            }
+          },
+          "block_order": [
+            "story",
+            "guide"
+          ]
+        }
+      },
+      "block_order": [
+        "story_title",
+        "story_content"
+      ]
     }
   },
   "order": [
@@ -692,6 +964,7 @@
     "shopping_support",
     "shop_by_need",
     "product_list_fa6P9H",
+    "about_clixsonveda",
     "ritual_note",
     "shopping_faq"
   ]

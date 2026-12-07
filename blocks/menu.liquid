@@ -4,6 +4,13 @@
   assign block_settings = block.settings
   assign menu = block_settings.menu
   assign heading = block_settings.heading
+  assign menu_source = block_settings.menu_source | default: 'menu'
+  if heading == blank and menu_source != 'menu'
+    assign heading_key = 'content.footer_menu_' | append: menu_source
+    assign heading = heading_key | t
+  endif
+  assign menu_label = heading | default: menu.title
+  assign item_class = 'menu__item ' | append: block_settings.link_preset
   assign show_as_accordion = block_settings.show_as_accordion
   if show_as_accordion == true and block_settings.accordion_dividers == true
     assign dividers_enabled = true
@@ -66,11 +73,20 @@
 
       <nav
         class="details-content"
-        {% if heading == blank %}
-          aria-label="{{ menu.title | escape }}"
+        {% if menu_label != blank %}
+          aria-label="{{ menu_label | escape }}"
         {% endif %}
       >
-        {% if menu %}
+        {% if menu_source != 'menu' %}
+          <ul class="list-unstyled" role="list">
+            {% render 'footer-menu-links',
+              source: menu_source,
+              item_class: item_class,
+              contact_page: block_settings.contact_page,
+              support_email: block_settings.support_email
+            %}
+          </ul>
+        {% elsif menu %}
           <ul class="list-unstyled">
             {% for link in menu.links %}
               <li class="menu__item {{ block_settings.link_preset }}">
@@ -105,6 +121,10 @@
 
   .menu__item + .menu__item {
     margin-block-start: var(--spacing--size);
+  }
+
+  .menu__item {
+    overflow-wrap: anywhere;
   }
 
   .menu .menu__heading--empty {
@@ -157,10 +177,35 @@
   "tag": null,
   "settings": [
     {
+      "type": "select",
+      "id": "menu_source",
+      "label": "t:settings.footer_menu_source",
+      "options": [
+        { "value": "menu", "label": "t:options.footer_selected_menu" },
+        { "value": "shop", "label": "t:options.footer_shop_menu" },
+        { "value": "support", "label": "t:options.footer_support_menu" },
+        { "value": "company", "label": "t:options.footer_company_menu" }
+      ],
+      "default": "menu"
+    },
+    {
       "type": "link_list",
       "id": "menu",
       "label": "t:settings.menu",
-      "default": "main-menu"
+      "default": "main-menu",
+      "visible_if": "{{ block.settings.menu_source == 'menu' }}"
+    },
+    {
+      "type": "page",
+      "id": "contact_page",
+      "label": "t:settings.shop_support_contact_page",
+      "visible_if": "{{ block.settings.menu_source == 'support' }}"
+    },
+    {
+      "type": "text",
+      "id": "support_email",
+      "label": "t:settings.footer_support_email",
+      "visible_if": "{{ block.settings.menu_source == 'support' }}"
     },
     {
       "type": "text",

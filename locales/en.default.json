@@ -9,7 +9,6 @@
  */
 {
   "accessibility": {
-    "pause_announcements": "Pause scrolling announcements",
     "account": "Account",
     "active_filters": "Active filters:",
     "cart": "Cart",
@@ -175,6 +174,15 @@
     }
   },
   "content": {
+    "footer_shop_all": "Shop all",
+    "footer_collections": "Browse collections",
+    "footer_ingredient_guide": "Ingredient guide",
+    "footer_order_help": "Order and delivery help",
+    "footer_my_orders": "My orders",
+    "footer_about_us": "About us",
+    "footer_menu_shop": "Shop",
+    "footer_menu_support": "Customer care",
+    "footer_menu_company": "About and policies",
     "cancel": "Cancel",
     "discount": "Discount",
     "account_title": "Account",
