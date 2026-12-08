@@ -3,12 +3,29 @@
 {% liquid
   assign max_items = section.settings.max_products
   assign list_collection = section.settings.collection
-  if section.settings.hide_empty_products and list_collection == blank
-    assign list_collection = collections.all
+  if list_collection == blank
+    if section.settings.hide_empty_products or section.settings.show_product_previews
+      assign list_collection = collections.all
+    endif
+  endif
+  if section.settings.show_product_previews and list_collection.products_count == 0
+    assign show_previews = true
+  elsif section.settings.show_product_previews and list_collection == blank
+    assign show_previews = true
+  endif
+  if show_previews
+    assign max_items = max_items | at_most: 4
+  endif
+  assign list_products = list_collection.products
+  assign has_products = false
+  if list_collection.products_count > 0
+    assign has_products = true
+  else
+    assign list_products = (1..max_items)
   endif
 %}
 
-{% if list_collection.products_count > 0 or request.design_mode or section.settings.hide_empty_products != true %}
+{% if list_collection.products_count > 0 or show_previews or request.design_mode or section.settings.hide_empty_products != true %}
 {% liquid
   if section.settings.background_color != blank
     render 'contrast-override', background_color: section.settings.background_color, section_id: section.id
@@ -20,6 +37,10 @@
 ></div>
 <div
   data-testid="product-list"
+  {% if section.settings.anchor != blank %}
+    id="{{ section.settings.anchor | handleize }}"
+    data-section-anchor
+  {% endif %}
   class="
     section
     section--{{ section.settings.section_width }}
@@ -35,41 +56,35 @@
 >
   <div class="section-resource-list__header">
     {%- content_for 'block', type: '_product-list-content', id: 'static-header', closest.collection: list_collection -%}
+    {% if show_previews %}
+      <p class="product-list__preview-note">{{ 'content.product_preview.note' | t }}</p>
+    {% endif %}
   </div>
 
   {% capture list_items %}
-    {% if list_collection != blank and shop.products_count != 0 %}
-      {% paginate list_collection.products by max_items %}
-        {% for product in list_collection.products limit: max_items %}
-        <div
-          class="resource-list__item"
-        >
-            {% content_for 'block',
-              type: '_product-card',
-              id: 'static-product-card',
-              closest.product: product,
-              product_view_context: 'collection'
-            %}
-          </div>
-
-          {% unless forloop.last %}
-            <!--@list/split-->
-          {% endunless %}
-        {% endfor %}
-      {% endpaginate %}
-    {% else %}
-      {% for i in (1..max_items) %}
-        <div
-          class="resource-list__item"
-        >
-            {% content_for 'block', type: '_product-card', id: 'static-product-card', closest.product: null %}
-        </div>
-
-        {% unless forloop.last %}
-          <!--@list/split-->
-        {% endunless %}
-      {% endfor %}
-    {% endif %}
+    {% for item in list_products limit: max_items %}
+      <div class="resource-list__item">
+        {% if show_previews %}
+          {% render 'product-preview-card', index: forloop.index %}
+        {% else %}
+          {% liquid
+            assign card_product = null
+            if has_products
+              assign card_product = item
+            endif
+          %}
+          {% content_for 'block',
+            type: '_product-card',
+            id: 'static-product-card',
+            closest.product: card_product,
+            product_view_context: 'collection'
+          %}
+        {% endif %}
+      </div>
+      {% unless forloop.last %}
+        <!--@list/split-->
+      {% endunless %}
+    {% endfor %}
   {% endcapture %}
 
   {% liquid
@@ -81,7 +96,7 @@
     list_items: list_items,
     list_items_array: list_items_array,
     settings: section.settings,
-    slide_count: max_items,
+    slide_count: list_items_array.size,
     content_type: 'products',
     test_id: 'resource-list-grid'
   %}
@@ -94,6 +109,13 @@
   </div>
 </div>
 {% endif %}
+
+{% stylesheet %}
+  .product-list__preview-note {
+    margin: 0;
+    color: rgb(var(--color-foreground-rgb) / var(--opacity-70));
+  }
+{% endstylesheet %}
 
 {% schema %}
 {
@@ -114,6 +136,17 @@
     "groups": ["header", "footer"]
   },
   "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_product_previews",
+      "label": "t:settings.show_product_previews",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "anchor",
+      "label": "t:settings.section_anchor"
+    },
     {
       "type": "checkbox",
       "id": "hide_empty_products",
@@ -335,8 +368,7 @@
     {
       "type": "color",
       "id": "background_color",
-      "label": "t:settings.background_color",
-      "placeholder": "t:settings.default"
+      "label": "t:settings.background_color"
     },
     {
       "type": "header",

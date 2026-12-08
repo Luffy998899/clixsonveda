@@ -255,6 +255,8 @@
     "show_physical_stores_help": "Also list locations marked as a physical storefront that have the product in stock, even when they don't offer pickup."
   },
   "names": {
+    "editorial_links": "Editorial links",
+    "editorial_link": "Editorial tile",
     "shop_support_links": "Store support links",
     "column": "Column",
     "product_title": "Product title",
@@ -425,6 +427,8 @@
     "comparison_slider": "Comparison slider"
   },
   "options": {
+    "brand_story": "About page",
+    "ingredient_guide": "Homepage ingredient guide",
     "footer_selected_menu": "Shopify menu",
     "footer_shop_menu": "Store links",
     "footer_support_menu": "Customer care links",
@@ -755,6 +759,8 @@
     "below_media": "Below media"
   },
   "settings": {
+    "editorial_tile_description": "Tile description",
+    "show_product_previews": "Show sample products when the collection is empty",
     "storefront_name": "Storefront display name",
     "hide_page_scrollbar": "Hide the storefront scrollbar",
     "section_anchor": "Section link anchor",

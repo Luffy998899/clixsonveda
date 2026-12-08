@@ -1,7 +1,7 @@
 
 
 {% comment %}
-  Owns the global announcement bar and its optional marquee entrance.
+  Owns the global announcement bar and its continuous marquee.
   @example
   <!-- Enable marquee mode for a gently animated row of announcement blocks. -->
 {% endcomment %}
@@ -26,8 +26,20 @@
   style="{% render 'spacing-padding', settings: section.settings %}; --border-bottom-width: {{ section.settings.divider_width }}px;{% if section.settings.divider_color != blank %} --color-border: {{ section.settings.divider_color }};{% endif %}"
 >
   {% if section.settings.presentation == 'marquee' %}
-    <div class="announcement-marquee" style="--announcement-duration: {{ section.settings.speed | at_most: 5 }}s">
-      {{ announcements }}
+    <div
+      class="announcement-marquee"
+      style="--announcement-duration: {{ section.settings.speed | times: 12 }}s"
+    >
+      <div class="announcement-marquee__track">
+        <div class="announcement-marquee__group">
+          {{ announcements }}
+        </div>
+        {% unless request.design_mode %}
+          <div class="announcement-marquee__group announcement-marquee__group--copy" aria-hidden="true">
+            {{ announcements | replace: '<a href=', '<a tabindex="-1" href=' }}
+          </div>
+        {% endunless %}
+      </div>
     </div>
   {% else %}
   {% liquid
@@ -59,14 +71,29 @@
 
 {% stylesheet %}
   .announcement-marquee {
+    container-type: inline-size;
+    overflow: clip;
+    min-inline-size: 0;
+    --announcement-gap: clamp(24px, 4vw, 72px);
+    --announcement-shift: -50%;
+  }
+
+  .announcement-marquee:dir(rtl) {
+    --announcement-shift: 50%;
+  }
+
+  .announcement-marquee__group {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
     align-items: center;
-    gap: 2px clamp(12px, 3vw, 44px);
-    min-width: 0;
+    gap: 2px var(--announcement-gap);
     padding-inline: var(--page-margin);
     text-align: center;
+  }
+
+  .announcement-marquee__group--copy {
+    display: none;
   }
 
   .announcement-marquee__item {
@@ -87,19 +114,49 @@
     text-underline-offset: 3px;
   }
 
-  @media (min-width: 750px) and (prefers-reduced-motion: no-preference) {
-    .announcement-marquee:has(> :nth-child(2)):not(:focus-within) {
-      animation: announcement-entry var(--announcement-duration) ease-out both;
+  @media (prefers-reduced-motion: no-preference) {
+    .announcement-marquee__track:has(.announcement-marquee__group--copy):has(.announcement-marquee__item:nth-child(2)):not(:has(:focus-visible)) {
+      display: flex;
+      inline-size: max-content;
+      animation: announcement-scroll var(--announcement-duration) linear infinite;
+    }
+
+    .announcement-marquee__track:has(.announcement-marquee__group--copy):has(.announcement-marquee__item:nth-child(2)):not(:has(:focus-visible)) > .announcement-marquee__group {
+      display: flex;
+      flex: none;
+      flex-wrap: nowrap;
+      min-inline-size: 100cqw;
+      justify-content: space-around;
+      padding-inline: calc(var(--announcement-gap) / 2);
+    }
+
+    .announcement-marquee__track:has(.announcement-marquee__group--copy):not(:has(:focus-visible)) .announcement-marquee__item {
+      position: relative;
+      max-inline-size: min(50cqw, 28rem);
+      padding-block: 2px;
+    }
+
+    .announcement-marquee__track:has(.announcement-marquee__group--copy):has(.announcement-marquee__item:nth-child(2)):not(:has(:focus-visible)) .announcement-marquee__item::after {
+      position: absolute;
+      inset-block-start: 50%;
+      inset-inline-start: calc(100% + var(--announcement-gap) / 2);
+      inline-size: 4px;
+      block-size: 4px;
+      border-radius: 50%;
+      background: currentColor;
+      opacity: 0.55;
+      content: '';
     }
   }
 
-  @keyframes announcement-entry {
-    from { transform: translateX(var(--announcement-offset, 22px)); }
-    to { transform: translateX(0); }
+  @media (hover: hover) {
+    .announcement-marquee:hover .announcement-marquee__track {
+      animation-play-state: paused;
+    }
   }
 
-  .announcement-marquee:dir(rtl) {
-    --announcement-offset: -22px;
+  @keyframes announcement-scroll {
+    to { transform: translateX(var(--announcement-shift)); }
   }
 
   .announcement-bar {
@@ -247,8 +304,7 @@
     {
       "type": "color",
       "id": "background_color",
-      "label": "t:settings.background_color",
-      "placeholder": "t:settings.default"
+      "label": "t:settings.background_color"
     },
     {
       "type": "range",
@@ -264,7 +320,6 @@
       "type": "color",
       "id": "divider_color",
       "label": "t:settings.divider_color",
-      "placeholder": "t:settings.default",
       "visible_if": "{{ section.settings.divider_width > 0 }}"
     },
     {

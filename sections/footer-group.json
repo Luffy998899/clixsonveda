@@ -52,7 +52,7 @@
             "text_LWt8Pz": {
               "type": "text",
               "settings": {
-                "text": "<h2>Clixsonveda updates</h2>",
+                "text": "<h2>Hear from Clixsonveda</h2>",
                 "width": "100%",
                 "max_width": "normal",
                 "alignment": "left",
@@ -76,7 +76,7 @@
             "text_f9CFLH": {
               "type": "text",
               "settings": {
-                "text": "<p>Get emails about new products and availability.</p>",
+                "text": "<p>Get product launch updates and ingredient guides in your inbox.</p>",
                 "width": "100%",
                 "max_width": "normal",
                 "alignment": "left",
@@ -228,7 +228,7 @@
             "brand_intro": {
               "type": "text",
               "settings": {
-                "text": "<p>Ayurvedic products for everyday routines, with guidance on what to check before choosing.</p>",
+                "text": "<p>Ayurvedic essentials for everyday routines. Explore the ingredients, get to know the brand, and find help with your order.</p>",
                 "type_preset": "rte",
                 "width": "100%",
                 "max_width": "normal",

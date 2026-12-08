@@ -77,7 +77,7 @@
             "intro_body": {
               "type": "text",
               "settings": {
-                "text": "<p>Explore Ayurvedic essentials for your daily routine.</p>",
+                "text": "<p>Explore botanical juices, infusions and blends, with clear guidance on what goes into your routine.</p>",
                 "text_color": "#111111",
                 "width": "100%",
                 "max_width": "normal",
@@ -103,7 +103,7 @@
               "type": "button",
               "settings": {
                 "label": "Shop Ayurveda",
-                "link": "shopify://collections/all",
+                "link": "/#ayurvedic-essentials",
                 "open_in_new_tab": false,
                 "style_class": "button",
                 "width": "fit-content",
@@ -242,11 +242,11 @@
               "type": "_product-list-text",
               "name": "t:names.collection_title",
               "settings": {
-                "text": "<h2>Shop Ayurvedic essentials</h2>",
+                "text": "<h2>Ayurvedic essentials</h2>",
                 "width": "fit-content",
                 "max_width": "normal",
                 "alignment": "left",
-                "type_preset": "h3",
+                "type_preset": "h2",
                 "font": "var(--font-body--family)",
                 "line_height": "normal",
                 "letter_spacing": "normal",
@@ -387,7 +387,9 @@
         "background_color": "{{ settings.color_palette.background }}",
         "padding-block-start": 32,
         "padding-block-end": 64,
-        "hide_empty_products": true
+        "hide_empty_products": true,
+        "show_product_previews": true,
+        "anchor": "ayurvedic-essentials"
       }
     },
     "ritual_note": {
@@ -834,7 +836,7 @@
                 "answer": {
                   "type": "text",
                   "settings": {
-                    "text": "<p>Check the store’s return policy for eligibility and instructions. If you need help with a specific order, use the customer-care links below and include your order number.</p>",
+                    "text": "<p>Use the Contact us link below and include your order number and the item you need help with. If a returns policy is listed in the footer, check its eligibility and instructions before sending anything back.</p>",
                     "type_preset": "rte",
                     "width": "100%",
                     "max_width": "normal",
@@ -929,7 +931,7 @@
             "story": {
               "type": "text",
               "settings": {
-                "text": "<p>Clixsonveda is an Ayurvedic wellness store for everyday routines. Our focus is on helping you understand what’s in a product and how it fits into your day.</p><p>Before you choose a product, take a look at its ingredients, pack size and directions. For questions about an order, use the customer-care links below.</p>",
+                "text": "<p>Clixsonveda grew out of a simple question: how do you choose Ayurvedic products for an ordinary day? We are building a store around the details that help you decide, from the ingredients in a pack to how you use and store it.</p>",
                 "type_preset": "rte",
                 "width": "100%",
                 "max_width": "normal",
@@ -957,6 +959,32 @@
         "story_title",
         "story_content"
       ]
+    },
+    "editorial_guides": {
+      "type": "editorial-links",
+      "blocks": {
+        "story": {
+          "type": "tile",
+          "settings": {
+            "heading": "Our story",
+            "description": "Why we started Clixsonveda.",
+            "destination": "story"
+          }
+        },
+        "ingredients": {
+          "type": "tile",
+          "settings": {
+            "heading": "Read the label",
+            "description": "What to look for before you choose a product.",
+            "destination": "ingredients"
+          }
+        }
+      },
+      "block_order": [
+        "story",
+        "ingredients"
+      ],
+      "settings": {}
     }
   },
   "order": [
@@ -964,6 +992,7 @@
     "shopping_support",
     "shop_by_need",
     "product_list_fa6P9H",
+    "editorial_guides",
     "about_clixsonveda",
     "ritual_note",
     "shopping_faq"

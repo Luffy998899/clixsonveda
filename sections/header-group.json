@@ -17,31 +17,31 @@
         "announcement_BxgCk9": {
           "type": "_announcement",
           "settings": {
-            "text": "Shop Ayurvedic Essentials",
+            "text": "Explore Ayurvedic essentials",
             "font": "var(--font-subheading--family)",
             "font_size": "0.875rem",
             "letter_spacing": "normal",
             "case": "none",
-            "link": "shopify://collections/all"
+            "link": "/#ayurvedic-essentials"
           },
           "blocks": {}
         },
         "announcement_ingredients": {
           "type": "_announcement",
           "settings": {
-            "text": "About Clixsonveda",
+            "text": "Get to know Clixsonveda",
             "font": "var(--font-subheading--family)",
             "font_size": "0.875rem",
             "letter_spacing": "normal",
             "case": "none",
-            "link": "/#about-clixsonveda"
+            "link": "/pages/about-us"
           },
           "blocks": {}
         },
         "announcement_routine": {
           "type": "_announcement",
           "settings": {
-            "text": "Order &amp; Delivery Help",
+            "text": "Need help with an order?",
             "font": "var(--font-subheading--family)",
             "font_size": "0.875rem",
             "letter_spacing": "normal",
@@ -58,7 +58,7 @@
       ],
       "name": "t:names.announcement_bar",
       "settings": {
-        "speed": 4,
+        "speed": 6,
         "section_width": "full-width",
         "background_color": "#111111",
         "divider_width": 0,

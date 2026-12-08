@@ -44,8 +44,12 @@
     {% endif %}
 
   {%- when 'company' -%}
+    {% assign story_url = routes.root_url | append: '#about-clixsonveda' %}
+    {% if pages['about-us'].url != blank %}
+      {% assign story_url = pages['about-us'].url %}
+    {% endif %}
     <li class="{{ item_class | escape }}">
-      <a href="{{ routes.root_url }}#about-clixsonveda">{{ 'content.footer_about_us' | t }}</a>
+      <a href="{{ story_url | escape }}">{{ 'content.footer_about_us' | t }}</a>
     </li>
     {% for policy in shop.policies %}
       {% if policy.url != blank and policy.title != blank %}

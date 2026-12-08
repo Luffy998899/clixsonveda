@@ -9,6 +9,7 @@
  */
 {
   "accessibility": {
+    "explore_clixsonveda": "Explore Clixsonveda",
     "account": "Account",
     "active_filters": "Active filters:",
     "cart": "Cart",
@@ -174,6 +175,15 @@
     }
   },
   "content": {
+    "product_preview": {
+      "note": "Sample products and prices for preview. The catalogue will show actual products when they launch.",
+      "sample": "Sample product",
+      "price": "Sample price {{ price }}",
+      "amla": "Amla Juice",
+      "tulsi": "Tulsi Infusion",
+      "turmeric": "Turmeric Blend",
+      "ashwagandha": "Ashwagandha Powder"
+    },
     "footer_shop_all": "Shop all",
     "footer_collections": "Browse collections",
     "footer_ingredient_guide": "Ingredient guide",
