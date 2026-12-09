@@ -1,23 +1,30 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "campaign": {
       "type": "cv-hero",
-      "settings": {
-        "autoplay": true,
-        "interval": 5
-      },
       "blocks": {
         "block1": {
           "type": "slide",
           "settings": {
             "photograph": "hero",
             "mobile_photo": "hero_mobile",
-            "placement": "overlay",
             "focal_y": 50,
+            "alt": "",
             "eyebrow": "Clixsonveda Ayurveda",
             "heading": "Ayurveda for every day.",
+            "caption": "",
             "cta": "Explore Clixsonveda",
-            "url": "/collections/all"
+            "url": "/collections/all",
+            "placement": "overlay"
           }
         },
         "block2": {
@@ -26,10 +33,13 @@
             "photograph": "amla_campaign",
             "mobile_photo": "amla",
             "focal_y": 40,
+            "alt": "",
             "eyebrow": "The ingredient edit",
             "heading": "Meet amla.",
+            "caption": "",
             "cta": "Explore amla",
-            "url": "/search?type=product&q=amla"
+            "url": "/search?type=product&q=amla",
+            "placement": "split"
           }
         },
         "block3": {
@@ -38,10 +48,13 @@
             "photograph": "tulsi_campaign",
             "mobile_photo": "tulsi",
             "focal_y": 40,
+            "alt": "",
             "eyebrow": "The ingredient edit",
             "heading": "A closer look at tulsi.",
+            "caption": "",
             "cta": "Explore tulsi",
-            "url": "/search?type=product&q=tulsi"
+            "url": "/search?type=product&q=tulsi",
+            "placement": "split"
           }
         },
         "block4": {
@@ -50,10 +63,13 @@
             "photograph": "turmeric_campaign",
             "mobile_photo": "turmeric",
             "focal_y": 40,
+            "alt": "",
             "eyebrow": "The ingredient edit",
             "heading": "Rooted in turmeric.",
+            "caption": "",
             "cta": "Explore turmeric",
-            "url": "/search?type=product&q=turmeric"
+            "url": "/search?type=product&q=turmeric",
+            "placement": "split"
           }
         }
       },
@@ -62,16 +78,14 @@
         "block2",
         "block3",
         "block4"
-      ]
+      ],
+      "settings": {
+        "autoplay": true,
+        "interval": 5
+      }
     },
     "brandticker": {
       "type": "cv-marquee",
-      "settings": {
-        "label": "Clixsonveda campaign messages",
-        "speed": 40,
-        "direction": "left",
-        "inverted": true
-      },
       "blocks": {
         "block1": {
           "type": "message",
@@ -103,111 +117,50 @@
         "block2",
         "block3",
         "block4"
-      ]
-    },
-    "featured": {
-      "type": "cv-discovery",
+      ],
       "settings": {
-        "heading": "",
-        "layout": "campaign",
-        "anchor": "shop-by-category"
-      },
-      "blocks": {
-        "block1": {
-          "type": "tile",
-          "settings": {
-            "title": "New Arrivals",
-            "photograph": "amla",
-            "cta": "Explore",
-            "link": "/collections/all?sort_by=created-descending"
-          }
-        },
-        "block2": {
-          "type": "tile",
-          "settings": {
-            "title": "Bestsellers",
-            "photograph": "tulsi",
-            "cta": "Explore",
-            "link": "/collections/all?sort_by=best-selling"
-          }
-        },
-        "block3": {
-          "type": "tile",
-          "settings": {
-            "title": "Daily Wellness",
-            "photograph": "rituals",
-            "cta": "Explore",
-            "link": "/#shop-by-routine"
-          }
-        },
-        "block4": {
-          "type": "tile",
-          "settings": {
-            "title": "Herbal Essentials",
-            "photograph": "roots",
-            "cta": "Explore",
-            "link": "/search?type=product&q=herbal"
-          }
-        }
-      },
-      "block_order": [
-        "block1",
-        "block2",
-        "block3",
-        "block4"
-      ]
-    },
-    "timedoffer": {
-      "type": "cv-offer",
-      "settings": {
-        "enabled": false,
-        "heading": "Limited-time offer"
-      }
-    },
-    "bestsellers": {
-      "type": "cv-collection-rail",
-      "settings": {
-        "heading": "Bestsellers",
-        "columns": 4,
-        "limit": 10
-      }
-    },
-    "arrivals": {
-      "type": "cv-collection-rail",
-      "settings": {
-        "heading": "New Arrivals",
-        "columns": 4,
-        "limit": 10
+        "label": "Clixsonveda campaign messages",
+        "speed": 40,
+        "direction": "left",
+        "inverted": true
       }
     },
     "everyday": {
       "type": "cv-discovery",
-      "settings": {
-        "heading": "Crafted for Every Day",
-        "layout": "editorial"
-      },
       "blocks": {
         "block1": {
           "type": "tile",
           "settings": {
-            "title": "Botanical ingredients",
+            "collection": "",
             "photograph": "tulsi",
+            "focal_y": 50,
+            "alt": "",
+            "title": "Botanical ingredients",
+            "cta": "",
             "link": "/search?type=product&q=herbal"
           }
         },
         "block2": {
           "type": "tile",
           "settings": {
-            "title": "Herbal infusions",
+            "collection": "",
             "photograph": "tea",
+            "focal_y": 50,
+            "alt": "",
+            "title": "Herbal infusions",
+            "cta": "",
             "link": "/search?type=product&q=herbal+infusions"
           }
         },
         "block3": {
           "type": "tile",
           "settings": {
-            "title": "Daily rituals",
+            "collection": "",
             "photograph": "rituals",
+            "focal_y": 50,
+            "alt": "",
+            "title": "Daily rituals",
+            "cta": "",
             "link": "/#shop-by-routine"
           }
         }
@@ -216,51 +169,57 @@
         "block1",
         "block2",
         "block3"
-      ]
+      ],
+      "settings": {
+        "heading": "Crafted for Every Day",
+        "anchor": "",
+        "layout": "editorial"
+      }
     },
     "trending": {
       "type": "cv-collection-rail",
       "settings": {
         "heading": "Trending Now",
-        "columns": 5,
-        "limit": 10
+        "collection": "",
+        "limit": 10,
+        "columns": 5
       }
     },
     "handpicked": {
       "type": "cv-handpicked",
-      "settings": {
-        "heading": "Hand Picked Collections",
-        "columns": 4,
-        "limit": 8
-      },
       "blocks": {
         "block1": {
           "type": "collection",
           "settings": {
+            "collection": "",
             "title": "Amla"
           }
         },
         "block2": {
           "type": "collection",
           "settings": {
+            "collection": "",
             "title": "Tulsi"
           }
         },
         "block3": {
           "type": "collection",
           "settings": {
+            "collection": "",
             "title": "Turmeric"
           }
         },
         "block4": {
           "type": "collection",
           "settings": {
+            "collection": "",
             "title": "Botanical Roots"
           }
         },
         "block5": {
           "type": "collection",
           "settings": {
+            "collection": "",
             "title": "Herbal Infusions"
           }
         }
@@ -271,45 +230,61 @@
         "block3",
         "block4",
         "block5"
-      ]
+      ],
+      "settings": {
+        "heading": "Hand Picked Collections",
+        "limit": 8,
+        "columns": 4
+      }
     },
     "occasions": {
       "type": "cv-discovery",
-      "settings": {
-        "heading": "Shop by Routine",
-        "layout": "featured",
-        "anchor": "shop-by-routine"
-      },
       "blocks": {
         "block1": {
           "type": "tile",
           "settings": {
-            "title": "Morning Rituals",
+            "collection": "",
             "photograph": "amla",
+            "focal_y": 50,
+            "alt": "",
+            "title": "Morning Rituals",
+            "cta": "",
             "link": "/search?type=product&q=morning"
           }
         },
         "block2": {
           "type": "tile",
           "settings": {
-            "title": "Daily Essentials",
+            "collection": "",
             "photograph": "turmeric",
+            "focal_y": 50,
+            "alt": "",
+            "title": "Daily Essentials",
+            "cta": "",
             "link": "/search?type=product&q=daily"
           }
         },
         "block3": {
           "type": "tile",
           "settings": {
-            "title": "Evening Rituals",
+            "collection": "",
             "photograph": "tea",
+            "focal_y": 50,
+            "alt": "",
+            "title": "Evening Rituals",
+            "cta": "",
             "link": "/search?type=product&q=evening"
           }
         },
         "block4": {
           "type": "tile",
           "settings": {
-            "title": "Herbal Kitchen",
+            "collection": "",
             "photograph": "roots",
+            "focal_y": 50,
+            "alt": "",
+            "title": "Herbal Kitchen",
+            "cta": "",
             "link": "/search?type=product&q=herbal"
           }
         }
@@ -319,24 +294,31 @@
         "block2",
         "block3",
         "block4"
-      ]
+      ],
+      "settings": {
+        "heading": "Shop by Routine",
+        "anchor": "shop-by-routine",
+        "layout": "featured"
+      }
     },
     "creators": {
       "type": "cv-creators",
       "settings": {
-        "heading": "Clixsonveda in Everyday Life"
+        "heading": "Clixsonveda in Everyday Life",
+        "layout": "rail",
+        "more_url": ""
       }
     },
     "benefits": {
       "type": "clix-benefits",
-      "settings": {},
       "blocks": {
         "block1": {
           "type": "benefit",
           "settings": {
             "icon": "truck",
             "title": "Delivery options",
-            "note": "See available delivery options at checkout"
+            "note": "See available delivery options at checkout",
+            "link": ""
           }
         },
         "block2": {
@@ -344,7 +326,8 @@
           "settings": {
             "icon": "lock",
             "title": "Shopify checkout",
-            "note": "Complete your order through Shopify"
+            "note": "Complete your order through Shopify",
+            "link": ""
           }
         },
         "block3": {
@@ -361,7 +344,8 @@
         "block1",
         "block2",
         "block3"
-      ]
+      ],
+      "settings": {}
     },
     "about": {
       "type": "cv-about",
@@ -374,10 +358,6 @@
   "order": [
     "campaign",
     "brandticker",
-    "featured",
-    "timedoffer",
-    "bestsellers",
-    "arrivals",
     "everyday",
     "trending",
     "handpicked",
