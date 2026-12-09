@@ -1,0 +1,16 @@
+
+<nav class="clix-breadcrumbs clix-wrap" aria-label="Breadcrumb">
+  <a href="{{ routes.root_url }}">Home</a><span aria-hidden="true">/</span>
+  {% if request.page_type == 'product' %}
+    {% if collection != blank %}<a href="{{ collection.url }}">{{ collection.title | escape }}</a>
+    {% else %}<a href="{{ routes.all_products_collection_url }}">Shop</a>{% endif %}
+    <span aria-hidden="true">/</span>
+    <span aria-current="page">{{ product.title | escape }}</span>
+  {% elsif request.page_type == 'collection' %}
+    <span aria-current="page">{{ collection.title | escape }}</span>
+  {% elsif request.page_type == 'search' %}
+    <span aria-current="page">Search</span>
+  {% elsif request.page_type == 'cart' %}
+    <span aria-current="page">Cart</span>
+  {% endif %}
+</nav>

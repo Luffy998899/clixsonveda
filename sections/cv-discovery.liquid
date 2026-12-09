@@ -1,0 +1,212 @@
+{%- liquid
+  assign tile_sizes = '(min-width: 990px) 25vw, 50vw'
+  if section.settings.layout == 'campaign'
+    assign tile_sizes = '(min-width: 1280px) 620px, 50vw'
+  endif
+-%}
+{%- capture tiles -%}
+  {%- for block in section.blocks -%}
+    {%- assign image = block.settings.image | default: block.settings.collection.image -%}
+    {%- assign title = block.settings.title | default: block.settings.collection.title -%}
+    {%- assign url = block.settings.link | default: block.settings.collection.url -%}
+    {%- if title == blank or image == blank and block.settings.photograph == 'none' -%}{%- continue -%}{%- endif -%}
+    {%- if url == blank -%}
+      {%- assign search_term = title | url_encode -%}
+      {%- assign url = routes.search_url | append: '?type=product&q=' | append: search_term -%}
+    {%- endif -%}
+    <li {{ block.shopify_attributes }}>
+      <a href="{{ url }}" class="cv-tile">
+        <span class="cv-tile__media">{% render 'cv-photo', image: image, photograph: block.settings.photograph, focal_y: block.settings.focal_y, alt: block.settings.alt, sizes: tile_sizes %}</span>
+        <span class="cv-tile__caption">
+          <span class="cv-tile__title">{{ title | escape }}</span>
+          {% if block.settings.cta != blank %}
+            <span class="cv-tile__cta">
+              {{ block.settings.cta | escape }}
+              {% if section.settings.layout == 'campaign' %}
+                <span class="cv-tile__arrow" aria-hidden="true">{{ 'icon-arrow.svg' | inline_asset_content }}</span>
+              {% endif %}
+            </span>
+          {% endif %}
+        </span>
+      </a>
+    </li>
+  {%- endfor -%}
+{%- endcapture -%}
+{%- if tiles != blank -%}
+  <div class="cv-wrap cv-section-space cv-discovery cv-discovery--{{ section.settings.layout }}" {% if section.settings.anchor != blank %}id="{{ section.settings.anchor | handleize }}"{% endif %}>
+    {% unless section.settings.layout == 'campaign' %}
+      {% render 'cv-section-heading', heading: section.settings.heading %}
+    {% endunless %}
+    <ul class="cv-tiles" role="list"{% if section.settings.layout == 'campaign' %} aria-label="Featured collections"{% endif %}>{{ tiles }}</ul>
+  </div>
+{%- elsif request.design_mode -%}
+  <div class="cv-wrap cv-section-space">Add a collection and photo to show this section.</div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Ayurveda discovery tiles",
+  "class": "cv-section",
+  "max_blocks": 12,
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Explore the collections"
+    },
+    {
+      "type": "text",
+      "id": "anchor",
+      "label": "Optional anchor"
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "Layout",
+      "options": [
+        {
+          "value": "category",
+          "label": "Category rail"
+        },
+        {
+          "value": "featured",
+          "label": "Featured tiles"
+        },
+        {
+          "value": "campaign",
+          "label": "Collection banners"
+        },
+        {
+          "value": "editorial",
+          "label": "Editorial tiles"
+        }
+      ],
+      "default": "featured"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "tile",
+      "name": "Collection tile",
+      "settings": [
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Collection"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Campaign image"
+        },
+        {
+          "type": "select",
+          "id": "photograph",
+          "label": "Bundled campaign image",
+          "options": [
+            {
+              "value": "none",
+              "label": "Choose an image"
+            },
+            {
+              "value": "hero",
+              "label": "Wide Clixsonveda campaign"
+            },
+            {
+              "value": "hero_mobile",
+              "label": "Mobile Clixsonveda campaign"
+            },
+            {
+              "value": "amla",
+              "label": "Amla ingredient"
+            },
+            {
+              "value": "tulsi",
+              "label": "Tulsi ingredient"
+            },
+            {
+              "value": "turmeric",
+              "label": "Turmeric ingredient"
+            },
+            {
+              "value": "roots",
+              "label": "Botanical roots"
+            },
+            {
+              "value": "tea",
+              "label": "Herbal infusion"
+            },
+            {
+              "value": "rituals",
+              "label": "Daily ritual"
+            },
+            {
+              "value": "amla_campaign",
+              "label": "Amla campaign"
+            },
+            {
+              "value": "tulsi_campaign",
+              "label": "Tulsi campaign"
+            },
+            {
+              "value": "turmeric_campaign",
+              "label": "Turmeric campaign"
+            }
+          ],
+          "default": "none"
+        },
+        {
+          "type": "range",
+          "id": "focal_y",
+          "label": "Editorial vertical crop",
+          "min": 0,
+          "max": 100,
+          "step": 5,
+          "default": 50,
+          "unit": "%"
+        },
+        {
+          "type": "text",
+          "id": "alt",
+          "label": "Image alt text"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title"
+        },
+        {
+          "type": "text",
+          "id": "cta",
+          "label": "Optional action text"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Override destination"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Ayurveda discovery tiles",
+      "blocks": [
+        {
+          "type": "tile"
+        },
+        {
+          "type": "tile"
+        },
+        {
+          "type": "tile"
+        },
+        {
+          "type": "tile"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

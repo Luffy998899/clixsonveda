@@ -1,0 +1,11 @@
+
+{% if item != blank %}
+  <button type="button" class="clix-heart clix-wishlist-save" hidden
+    data-clix-save="{{ item.id }}"
+    data-clix-url="{{ item.url | escape }}"
+    data-clix-title="{{ item.title | escape }}"
+    {% if item.featured_image != blank %}data-clix-image="{{ item.featured_image | image_url: width: 180 | escape }}"{% endif %}
+    aria-label="Save {{ item.title | escape }} to wishlist" aria-pressed="false">
+    {% render 'clix-heart' %}
+  </button>
+{% endif %}

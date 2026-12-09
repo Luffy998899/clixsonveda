@@ -1,0 +1,47 @@
+{% doc %}
+  Renders fallback Ayurveda navigation when a Shopify menu is unassigned.
+  @param {string} item_class - Link classes for the navigation surface.
+  @param {boolean} [desktop] - Enable nested discovery for the desktop fallback.
+  @param {boolean} [categories] - Output the compact category links.
+{% enddoc %}
+{%- liquid
+  assign labels = "Bestsellers|Shop by Ingredient|Daily Wellness|Herbal Essentials|New Arrivals|About" | split: '|'
+  if categories
+    assign labels = 'New Arrivals|Amla|Tulsi|Turmeric|Botanical Roots|Herbal Infusions|Daily Wellness' | split: '|'
+  endif
+-%}
+{%- for label in labels -%}
+  {%- liquid
+    assign term = label | url_encode
+    assign url = routes.search_url | append: '?type=product&q=' | append: term
+    assign children = ''
+    case label
+      when 'Shop by Ingredient'
+        assign url = routes.all_products_collection_url
+        assign children = 'Amla|Tulsi|Turmeric|Botanical Roots'
+      when 'Daily Wellness'
+        assign url = routes.root_url | append: '#shop-by-routine'
+        assign children = 'Morning Rituals|Daily Essentials|Evening Rituals'
+      when 'About'
+        assign url = routes.root_url | append: '#about-clixsonveda'
+    endcase
+  -%}
+  <li>
+    {%- if desktop and children != blank -%}
+      <header-menu>
+        <details id="Details-Clixsonveda-{{ label | handleize }}" class="cv-fallback-menu">
+          <summary class="{{ item_class }}">{{ label | escape }}{{ 'icon-caret.svg' | inline_asset_content }}</summary>
+          <ul id="ClixsonvedaMenu-{{ label | handleize }}" class="cv-fallback-menu__links list-unstyled" role="list">
+            <li><a href="{{ url }}">Explore {{ label | downcase | remove: 'shop by ' | escape }}</a></li>
+            {%- assign child_links = children | split: '|' -%}
+            {%- for child in child_links -%}
+              <li><a href="{{ routes.search_url }}?type=product&amp;q={{ child | url_encode }}">{{ child | escape }}</a></li>
+            {%- endfor -%}
+          </ul>
+        </details>
+      </header-menu>
+    {%- else -%}
+      <a href="{{ url | escape }}" class="{{ item_class }}">{{ label | escape }}</a>
+    {%- endif -%}
+  </li>
+{%- endfor -%}

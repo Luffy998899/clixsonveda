@@ -1,0 +1,6 @@
+
+{%- if item.has_only_default_variant -%}
+  {%- render 'clix-sale-label', compare_at: item.compare_at_price, price: item.price -%}
+{%- else -%}
+  {{- 'products.product.on_sale' | t -}}
+{%- endif -%}

@@ -1,0 +1,87 @@
+{%- if section.settings.enabled and section.settings.end_at != blank -%}
+  {%- assign rail_id = 'Offer-' | append: section.id -%}
+  {% if section.settings.products != blank %}{% render 'clix-shop-rail-assets' %}{% endif %}
+  <cv-offer class="cv-offer" data-end="{{ section.settings.end_at | escape }}" hidden>
+    <div class="cv-offer__header{% if section.settings.image != blank %} cv-offer__header--image{% endif %}">
+      {% if section.settings.image != blank %}
+        <div class="cv-offer__media">{% render 'cv-photo', image: section.settings.image, sizes: '100vw' %}</div>
+      {% endif %}
+      <div class="cv-wrap cv-offer__copy">
+        <h2>{{ section.settings.heading | escape }}</h2>
+        {% if section.settings.content != blank %}<div class="rte">{{ section.settings.content }}</div>{% endif %}
+        <p>Ends <time data-cv-deadline></time></p>
+        <p class="cv-offer__time" data-cv-countdown aria-hidden="true"></p>
+        {% if section.settings.cta != blank and section.settings.link != blank %}
+          <a class="cv-button cv-button--reverse" href="{{ section.settings.link }}">{{ section.settings.cta | escape }}</a>
+        {% endif %}
+      </div>
+    </div>
+    {% if section.settings.products != blank %}
+      <div class="cv-wrap cv-section-space">
+        {% render 'cv-product-rail', products: section.settings.products, limit: 12, columns: 4, rail_id: rail_id, heading: section.settings.heading %}
+      </div>
+    {% endif %}
+  </cv-offer>
+  {% if request.design_mode %}<p class="cv-wrap" data-cv-offer-editor>Enter a valid future end date with an explicit time zone to preview this offer.</p>{% endif %}
+{%- elsif request.design_mode -%}
+  <div class="cv-wrap cv-section-space">Enable the offer and set a real end date to show this section.</div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Limited-time offer",
+  "class": "cv-section",
+  "limit": 1,
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enabled",
+      "label": "Enable this offer",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Limited-time offer"
+    },
+    {
+      "type": "richtext",
+      "id": "content",
+      "label": "Offer details"
+    },
+    {
+      "type": "text",
+      "id": "end_at",
+      "label": "End date and time",
+      "info": "Use ISO 8601 with a time zone. Example format: YYYY-MM-DDTHH:MM:SS+05:30."
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Optional background photo"
+    },
+    {
+      "type": "product_list",
+      "id": "products",
+      "label": "Offer products",
+      "limit": 12
+    },
+    {
+      "type": "text",
+      "id": "cta",
+      "label": "Button label"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Button link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Limited-time offer"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,12 @@
+
+{%- liquid
+  assign percent = 0
+  if compare_at != blank and compare_at > price and compare_at > 0
+    assign percent = compare_at | minus: price | times: 100.0 | divided_by: compare_at | round
+  endif
+-%}
+{%- if percent > 0 -%}
+  {{ percent }}% off
+{%- else -%}
+  {{- 'products.product.on_sale' | t -}}
+{%- endif -%}

@@ -1,0 +1,31 @@
+
+{%- liquid
+  assign labels = 'Description|Ingredients|How to use|Benefits|Specifications' | split: '|'
+  assign keys = 'description|ingredients|how_to_use|benefits|specifications' | split: '|'
+-%}
+<div class="clix-product-details" {{ block.shopify_attributes }}>
+  {% for key in keys %}
+    {% assign detail = product.metafields.custom[key] %}
+    {% if key == 'description' and product.description != blank or detail.value != blank %}
+      <details{% if forloop.first %} open{% endif %}>
+        <summary>{{ labels[forloop.index0] | escape }}<span aria-hidden="true"></span></summary>
+        <div class="rte">
+          {% if key == 'description' and product.description != blank %}
+            {{ product.description }}
+          {% elsif detail.value != blank %}
+            {{ detail | metafield_tag }}
+          {% endif %}
+        </div>
+      </details>
+    {% endif %}
+  {% endfor %}
+  {% if block.settings.shipping != blank or shop.shipping_policy.url != blank or shop.refund_policy.url != blank %}
+    <details><summary>Shipping &amp; returns<span aria-hidden="true"></span></summary><div class="rte">{{ block.settings.shipping }}
+      {% if shop.shipping_policy.url != blank %}<p><a href="{{ shop.shipping_policy.url }}">Shipping policy</a></p>{% endif %}
+      {% if shop.refund_policy.url != blank %}<p><a href="{{ shop.refund_policy.url }}">Returns policy</a></p>{% endif %}
+    </div></details>
+  {% endif %}
+  {% if block.settings.care != blank %}
+    <details><summary>Customer care<span aria-hidden="true"></span></summary><div class="rte">{{ block.settings.care }}</div></details>
+  {% endif %}
+</div>

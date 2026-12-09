@@ -1,0 +1,96 @@
+{%- capture messages -%}
+  {%- for block in section.blocks -%}
+    {%- if block.settings.text != blank -%}
+      <span class="cv-marquee__message" {{ block.shopify_attributes }}>{{ block.settings.text | escape }}</span>
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- if messages != blank -%}
+  {%- assign direction = section.settings.direction | default: 'left' -%}
+<cv-marquee class="cv-marquee{% if section.settings.inverted %} cv-marquee--dark{% endif %}" role="region" aria-label="{{ section.settings.label | escape }}" data-direction="{{ direction }}" style="--cv-cycle: {{ section.settings.speed }}s">
+    <div class="cv-marquee__clip">
+      <div class="cv-marquee__track">
+        <div class="cv-marquee__group">{{ messages }}</div>
+      </div>
+    </div>
+    {% render 'cv-motion-button', label: section.settings.label %}
+  </cv-marquee>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Clixsonveda marquee",
+  "class": "cv-section",
+  "max_blocks": 8,
+  "settings": [
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Accessible name",
+      "default": "Store announcements"
+    },
+    {
+      "type": "range",
+      "id": "speed",
+      "label": "Loop duration",
+      "min": 10,
+      "max": 80,
+      "step": 1,
+      "default": 40,
+      "unit": "s"
+    },
+    {
+      "type": "select",
+      "id": "direction",
+      "label": "Direction",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "checkbox",
+      "id": "inverted",
+      "label": "White text on black",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "message",
+      "name": "Message",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Message",
+          "default": "Discover Clixsonveda"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Clixsonveda marquee",
+      "blocks": [
+        {
+          "type": "message"
+        },
+        {
+          "type": "message",
+          "settings": {
+            "text": "Ayurveda for every day"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

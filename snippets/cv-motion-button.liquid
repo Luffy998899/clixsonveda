@@ -1,0 +1,5 @@
+{% doc %}
+  Renders a pause and play toggle for automatic motion.
+  @param {string} label - Accessible text for the motion surface.
+{% enddoc %}
+<button class="cv-motion-button" type="button" data-cv-motion data-cv-label="{{ label | escape }}">Pause {{ label | escape }}</button>

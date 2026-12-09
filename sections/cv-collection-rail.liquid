@@ -1,0 +1,55 @@
+{%- assign source = section.settings.collection -%}
+{%- if source.products_count > 0 -%}
+  {%- assign heading = section.settings.heading | default: source.title -%}
+  {%- assign rail_id = 'Products-' | append: section.id -%}
+  {% render 'clix-shop-rail-assets' %}
+  <div class="cv-wrap cv-section-space cv-products">
+    {% render 'cv-section-heading', heading: heading, url: source.url %}
+    {% render 'cv-product-rail', products: source.products, limit: section.settings.limit, columns: section.settings.columns, rail_id: rail_id, heading: heading %}
+  </div>
+{%- elsif request.design_mode -%}
+  <div class="cv-wrap cv-section-space">{{ section.settings.heading | default: 'Collection carousel' | escape }} · Select a collection with published products.</div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Ayurveda collection rail",
+  "class": "cv-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Bestsellers"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection"
+    },
+    {
+      "type": "range",
+      "id": "limit",
+      "label": "Products to load",
+      "min": 4,
+      "max": 24,
+      "step": 1,
+      "default": 10
+    },
+    {
+      "type": "range",
+      "id": "columns",
+      "label": "Visible desktop columns",
+      "min": 3,
+      "max": 6,
+      "step": 1,
+      "default": 4
+    }
+  ],
+  "presets": [
+    {
+      "name": "Ayurveda collection rail"
+    }
+  ]
+}
+{% endschema %}

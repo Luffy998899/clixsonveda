@@ -1,1000 +1,389 @@
-/*
- * ------------------------------------------------------------
- * IMPORTANT: The contents of this file are auto-generated.
- *
- * This file may be updated by the Shopify admin theme editor
- * or related systems. Please exercise caution as any changes
- * made to this file may be overwritten.
- * ------------------------------------------------------------
- */{
+{
   "sections": {
-    "hero_jVaWmY": {
-      "type": "hero",
+    "campaign": {
+      "type": "cv-hero",
       "settings": {
-        "content_direction": "column",
-        "vertical_on_mobile": true,
-        "horizontal_alignment": "flex-start",
-        "vertical_alignment": "center",
-        "horizontal_alignment_flex_direction_column": "flex-start",
-        "vertical_alignment_flex_direction_column": "center",
-        "gap": 0,
-        "section_width": "page-width",
-        "section_height": "auto",
-        "background_color": "#ffffff",
-        "padding-block-start": 48,
-        "padding-block-end": 48,
-        "use_botanical_art": true,
-        "media_type_1": "image"
+        "autoplay": true,
+        "interval": 5
       },
       "blocks": {
-        "intro": {
-          "type": "group",
+        "block1": {
+          "type": "slide",
           "settings": {
-            "content_direction": "column",
-            "vertical_on_mobile": true,
-            "horizontal_alignment": "flex-start",
-            "vertical_alignment": "center",
-            "horizontal_alignment_flex_direction_column": "flex-start",
-            "vertical_alignment_flex_direction_column": "center",
-            "gap": 18,
-            "width": "fill",
-            "width_mobile": "fill",
-            "height": "fit",
-            "background_media": "none",
-            "border": "none",
-            "border_radius": 12,
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
-          },
-          "blocks": {
-            "text_YLPk4p": {
-              "type": "text",
-              "settings": {
-                "text": "<h1>Ayurveda for<br/>every day.</h1>",
-                "text_color": "#111111",
-                "width": "100%",
-                "max_width": "normal",
-                "alignment": "left",
-                "type_preset": "h1",
-                "font": "var(--font-body--family)",
-                "font_size": "1rem",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "wrap": "pretty",
-                "background": false,
-                "background_color": "#00000026",
-                "corner_radius": 0,
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            },
-            "intro_body": {
-              "type": "text",
-              "settings": {
-                "text": "<p>Explore botanical juices, infusions and blends, with clear guidance on what goes into your routine.</p>",
-                "text_color": "#111111",
-                "width": "100%",
-                "max_width": "normal",
-                "alignment": "left",
-                "type_preset": "rte",
-                "font": "var(--font-body--family)",
-                "font_size": "1rem",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "wrap": "pretty",
-                "background": false,
-                "background_color": "#00000026",
-                "corner_radius": 0,
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            },
-            "button_H9gpTf": {
-              "type": "button",
-              "settings": {
-                "label": "Shop Ayurveda",
-                "link": "/#ayurvedic-essentials",
-                "open_in_new_tab": false,
-                "style_class": "button",
-                "width": "fit-content",
-                "width_mobile": "fit-content"
-              },
-              "blocks": {}
-            }
-          },
-          "block_order": [
-            "text_YLPk4p",
-            "intro_body",
-            "button_H9gpTf"
-          ]
+            "photograph": "hero",
+            "mobile_photo": "hero_mobile",
+            "placement": "overlay",
+            "focal_y": 50,
+            "eyebrow": "Clixsonveda Ayurveda",
+            "heading": "Ayurveda for every day.",
+            "cta": "Explore Clixsonveda",
+            "url": "/collections/all"
+          }
         },
-        "ritual": {
-          "type": "group",
+        "block2": {
+          "type": "slide",
           "settings": {
-            "content_direction": "column",
-            "vertical_on_mobile": true,
-            "horizontal_alignment": "flex-start",
-            "vertical_alignment": "center",
-            "horizontal_alignment_flex_direction_column": "flex-start",
-            "vertical_alignment_flex_direction_column": "center",
-            "gap": 24,
-            "width": "fill",
-            "width_mobile": "fill",
-            "height": "fit",
-            "background_media": "none",
-            "border": "none",
-            "border_radius": 12,
-            "padding-block-start": 64,
-            "padding-block-end": 64,
-            "padding-inline-start": 32,
-            "padding-inline-end": 32
-          },
-          "blocks": {
-            "ritual_title": {
-              "type": "text",
-              "settings": {
-                "text": "<h2>Small rituals.<br/>Everyday care.</h2>",
-                "text_color": "#111111",
-                "width": "100%",
-                "max_width": "normal",
-                "alignment": "left",
-                "type_preset": "h2",
-                "font": "var(--font-body--family)",
-                "font_size": "1rem",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "wrap": "pretty",
-                "background": false,
-                "background_color": "#00000026",
-                "corner_radius": 0,
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            },
-            "ritual_body": {
-              "type": "text",
-              "settings": {
-                "text": "<p>A thoughtful place to begin your Ayurveda journey.</p>",
-                "text_color": "#111111",
-                "width": "100%",
-                "max_width": "normal",
-                "alignment": "left",
-                "type_preset": "rte",
-                "font": "var(--font-body--family)",
-                "font_size": "1rem",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "wrap": "pretty",
-                "background": false,
-                "background_color": "#00000026",
-                "corner_radius": 0,
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            }
-          },
-          "block_order": [
-            "ritual_title",
-            "ritual_body"
-          ],
-          "disabled": true
-        }
-      },
-      "block_order": [
-        "intro",
-        "ritual"
-      ]
-    },
-    "product_list_fa6P9H": {
-      "type": "product-list",
-      "blocks": {
-        "static-header": {
-          "type": "_product-list-content",
-          "name": "t:names.header",
-          "static": true,
-          "settings": {
-            "content_direction": "row",
-            "vertical_on_mobile": false,
-            "horizontal_alignment": "space-between",
-            "vertical_alignment": "flex-end",
-            "align_baseline": true,
-            "horizontal_alignment_flex_direction_column": "flex-start",
-            "vertical_alignment_flex_direction_column": "center",
-            "gap": 12,
-            "width": "fill",
-            "custom_width": 100,
-            "width_mobile": "fill",
-            "custom_width_mobile": 100,
-            "height": "fit",
-            "custom_height": 100,
-            "background_media": "none",
-            "video_position": "cover",
-            "background_image_position": "cover",
-            "border": "none",
-            "border_width": 1,
-            "border_opacity": 100,
-            "border_radius": 0,
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
-          },
-          "blocks": {
-            "product_list_text_YFtzcL": {
-              "type": "_product-list-text",
-              "name": "t:names.collection_title",
-              "settings": {
-                "text": "<h2>Ayurvedic essentials</h2>",
-                "width": "fit-content",
-                "max_width": "normal",
-                "alignment": "left",
-                "type_preset": "h2",
-                "font": "var(--font-body--family)",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "wrap": "pretty",
-                "background": false,
-                "background_color": "#00000026",
-                "corner_radius": 0,
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            },
-            "product_list_button_MWeP9V": {
-              "type": "_product-list-button",
-              "name": "t:names.product_list_button",
-              "settings": {
-                "label": "View all",
-                "open_in_new_tab": false,
-                "style_class": "button-unstyled",
-                "width": "fit-content",
-                "custom_width": 100,
-                "width_mobile": "fit-content",
-                "custom_width_mobile": 100
-              },
-              "blocks": {}
-            }
-          },
-          "block_order": [
-            "product_list_text_YFtzcL",
-            "product_list_button_MWeP9V"
-          ]
+            "photograph": "amla_campaign",
+            "mobile_photo": "amla",
+            "focal_y": 40,
+            "eyebrow": "The ingredient edit",
+            "heading": "Meet amla.",
+            "cta": "Explore amla",
+            "url": "/search?type=product&q=amla"
+          }
         },
-        "static-product-card": {
-          "type": "_product-card",
-          "name": "t:names.product_card",
-          "static": true,
+        "block3": {
+          "type": "slide",
           "settings": {
-            "product_card_gap": 12,
-            "border": "none",
-            "border_width": 1,
-            "border_opacity": 100,
-            "border_radius": 0,
-            "padding-block-start": 0,
-            "padding-block-end": 20,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
-          },
-          "blocks": {
-            "product_card_gallery_677WP3": {
-              "type": "_product-card-gallery",
-              "name": "t:names.product_card_media",
-              "settings": {
-                "image_ratio": "square",
-                "border": "none",
-                "border_width": 1,
-                "border_opacity": 100,
-                "border_radius": 0,
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            },
-            "product_title_YXxMTj": {
-              "type": "product-title",
-              "name": "t:names.product_title",
-              "settings": {
-                "width": "100%",
-                "max_width": "normal",
-                "alignment": "left",
-                "type_preset": "rte",
-                "font": "var(--font-body--family)",
-                "font_size": "1rem",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "wrap": "pretty",
-                "background": false,
-                "background_color": "#00000026",
-                "corner_radius": 0,
-                "padding-block-start": 4,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            },
-            "price_JQzVV4": {
-              "type": "price",
-              "name": "t:names.product_price",
-              "settings": {
-                "show_sale_price_first": true,
-                "show_installments": false,
-                "show_tax_info": false,
-                "type_preset": "paragraph",
-                "width": "100%",
-                "alignment": "left",
-                "font": "var(--font-body--family)",
-                "font_size": "1rem",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            }
-          },
-          "block_order": [
-            "product_card_gallery_677WP3",
-            "product_title_YXxMTj",
-            "price_JQzVV4"
-          ]
-        }
-      },
-      "name": "t:names.product_list",
-      "settings": {
-        "collection": "all",
-        "layout_type": "grid",
-        "carousel_on_mobile": false,
-        "max_products": 4,
-        "columns": 4,
-        "mobile_columns": "2",
-        "mobile_card_size": "60cqw",
-        "columns_gap": 20,
-        "rows_gap": 32,
-        "icons_style": "arrow",
-        "icons_shape": "none",
-        "section_width": "page-width",
-        "horizontal_alignment": "flex-start",
-        "gap": 28,
-        "background_color": "{{ settings.color_palette.background }}",
-        "padding-block-start": 32,
-        "padding-block-end": 64,
-        "hide_empty_products": true,
-        "show_product_previews": true,
-        "anchor": "ayurvedic-essentials"
-      }
-    },
-    "ritual_note": {
-      "type": "section",
-      "settings": {
-        "content_direction": "column",
-        "vertical_on_mobile": true,
-        "horizontal_alignment": "flex-start",
-        "vertical_alignment": "center",
-        "horizontal_alignment_flex_direction_column": "flex-start",
-        "vertical_alignment_flex_direction_column": "center",
-        "gap": 18,
-        "section_width": "page-width",
-        "section_height": "",
-        "background_media": "none",
-        "background_color": "#ffffff",
-        "border": "none",
-        "padding-block-start": 54,
-        "padding-block-end": 56,
-        "anchor": "ingredients"
-      },
-      "blocks": {
-        "ritual_panel": {
-          "type": "group",
-          "settings": {
-            "content_direction": "column",
-            "vertical_on_mobile": true,
-            "horizontal_alignment": "flex-start",
-            "vertical_alignment": "center",
-            "horizontal_alignment_flex_direction_column": "flex-start",
-            "vertical_alignment_flex_direction_column": "center",
-            "gap": 10,
-            "width": "fill",
-            "width_mobile": "fill",
-            "height": "fit",
-            "background_media": "none",
-            "border": "none",
-            "border_radius": 0,
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0,
-            "background_color": "#ffffff"
-          },
-          "blocks": {
-            "note_title": {
-              "type": "text",
-              "settings": {
-                "text": "<h2>What to look for on the label</h2>",
-                "text_color": "#111111",
-                "width": "100%",
-                "max_width": "normal",
-                "alignment": "left",
-                "type_preset": "h3",
-                "font": "var(--font-body--family)",
-                "font_size": "1rem",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "wrap": "pretty",
-                "background": false,
-                "background_color": "#00000026",
-                "corner_radius": 0,
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            },
-            "note_body": {
-              "type": "text",
-              "settings": {
-                "text": "<p>Use these three details to compare products before you buy.</p>",
-                "text_color": "#111111",
-                "width": "100%",
-                "max_width": "normal",
-                "alignment": "left",
-                "type_preset": "rte",
-                "font": "var(--font-body--family)",
-                "font_size": "1rem",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "wrap": "pretty",
-                "background": false,
-                "background_color": "#00000026",
-                "corner_radius": 0,
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            },
-            "note_button": {
-              "type": "button",
-              "settings": {
-                "label": "Browse products",
-                "link": "shopify://collections/all",
-                "open_in_new_tab": false,
-                "style_class": "button-secondary",
-                "width": "fit-content",
-                "width_mobile": "fit-content"
-              },
-              "blocks": {},
-              "disabled": true
-            }
-          },
-          "block_order": [
-            "note_title",
-            "note_body",
-            "note_button"
-          ]
+            "photograph": "tulsi_campaign",
+            "mobile_photo": "tulsi",
+            "focal_y": 40,
+            "eyebrow": "The ingredient edit",
+            "heading": "A closer look at tulsi.",
+            "cta": "Explore tulsi",
+            "url": "/search?type=product&q=tulsi"
+          }
         },
-        "ingredient_cards": {
-          "type": "group",
+        "block4": {
+          "type": "slide",
           "settings": {
-            "content_direction": "row",
-            "vertical_on_mobile": true,
-            "horizontal_alignment_flex_direction_column": "flex-start",
-            "vertical_alignment_flex_direction_column": "flex-start",
-            "width": "fill",
-            "width_mobile": "fill",
-            "height": "fit",
-            "gap": 12,
-            "horizontal_alignment": "flex-start",
-            "vertical_alignment": "flex-start"
-          },
-          "blocks": {
-            "ingredients": {
-              "type": "group",
-              "settings": {
-                "content_direction": "column",
-                "vertical_on_mobile": true,
-                "horizontal_alignment_flex_direction_column": "flex-start",
-                "vertical_alignment_flex_direction_column": "flex-start",
-                "width": "fill",
-                "width_mobile": "fill",
-                "height": "fit",
-                "gap": 12,
-                "background_color": "#f5f5f5",
-                "padding-block-start": 22,
-                "padding-block-end": 22,
-                "padding-inline-start": 20,
-                "padding-inline-end": 20
-              },
-              "blocks": {
-                "title": {
-                  "type": "text",
-                  "settings": {
-                    "text": "<h3>Ingredients</h3>",
-                    "type_preset": "h5",
-                    "width": "100%",
-                    "max_width": "normal",
-                    "alignment": "left"
-                  }
-                },
-                "description": {
-                  "type": "text",
-                  "settings": {
-                    "text": "<p>Read the full list, including any added ingredients and allergen information on the label.</p>",
-                    "type_preset": "rte",
-                    "width": "100%",
-                    "max_width": "normal",
-                    "alignment": "left"
-                  }
-                }
-              },
-              "block_order": [
-                "title",
-                "description"
-              ]
-            },
-            "serving": {
-              "type": "group",
-              "settings": {
-                "content_direction": "column",
-                "vertical_on_mobile": true,
-                "horizontal_alignment_flex_direction_column": "flex-start",
-                "vertical_alignment_flex_direction_column": "flex-start",
-                "width": "fill",
-                "width_mobile": "fill",
-                "height": "fit",
-                "gap": 12,
-                "background_color": "#f5f5f5",
-                "padding-block-start": 22,
-                "padding-block-end": 22,
-                "padding-inline-start": 20,
-                "padding-inline-end": 20
-              },
-              "blocks": {
-                "title": {
-                  "type": "text",
-                  "settings": {
-                    "text": "<h3>Directions</h3>",
-                    "type_preset": "h5",
-                    "width": "100%",
-                    "max_width": "normal",
-                    "alignment": "left"
-                  }
-                },
-                "description": {
-                  "type": "text",
-                  "settings": {
-                    "text": "<p>Check the suggested serving size, frequency and any instructions before use.</p>",
-                    "type_preset": "rte",
-                    "width": "100%",
-                    "max_width": "normal",
-                    "alignment": "left"
-                  }
-                }
-              },
-              "block_order": [
-                "title",
-                "description"
-              ]
-            },
-            "pack": {
-              "type": "group",
-              "settings": {
-                "content_direction": "column",
-                "vertical_on_mobile": true,
-                "horizontal_alignment_flex_direction_column": "flex-start",
-                "vertical_alignment_flex_direction_column": "flex-start",
-                "width": "fill",
-                "width_mobile": "fill",
-                "height": "fit",
-                "gap": 12,
-                "background_color": "#f5f5f5",
-                "padding-block-start": 22,
-                "padding-block-end": 22,
-                "padding-inline-start": 20,
-                "padding-inline-end": 20
-              },
-              "blocks": {
-                "title": {
-                  "type": "text",
-                  "settings": {
-                    "text": "<h3>Pack details</h3>",
-                    "type_preset": "h5",
-                    "width": "100%",
-                    "max_width": "normal",
-                    "alignment": "left"
-                  }
-                },
-                "description": {
-                  "type": "text",
-                  "settings": {
-                    "text": "<p>Compare the net quantity and check the storage instructions and expiry date on the pack.</p>",
-                    "type_preset": "rte",
-                    "width": "100%",
-                    "max_width": "normal",
-                    "alignment": "left"
-                  }
-                }
-              },
-              "block_order": [
-                "title",
-                "description"
-              ]
-            }
-          },
-          "block_order": [
-            "ingredients",
-            "serving",
-            "pack"
-          ]
-        }
-      },
-      "block_order": [
-        "ritual_panel",
-        "ingredient_cards"
-      ]
-    },
-    "shopping_support": {
-      "type": "section",
-      "blocks": {
-        "support": {
-          "type": "shop-support-links",
-          "settings": {
-            "show_home_guides": true
+            "photograph": "turmeric_campaign",
+            "mobile_photo": "turmeric",
+            "focal_y": 40,
+            "eyebrow": "The ingredient edit",
+            "heading": "Rooted in turmeric.",
+            "cta": "Explore turmeric",
+            "url": "/search?type=product&q=turmeric"
           }
         }
       },
       "block_order": [
-        "support"
-      ],
-      "settings": {
-        "section_width": "page-width",
-        "gap": 0,
-        "padding-block-start": 0,
-        "padding-block-end": 0
-      }
-    },
-    "shop_by_need": {
-      "type": "collection-list",
-      "blocks": {
-        "collection_heading": {
-          "type": "text",
-          "settings": {
-            "text": "<h2>Shop by need</h2>",
-            "type_preset": "h3"
-          }
-        },
-        "static-collection-card": {
-          "type": "_collection-card",
-          "name": "t:names.collection_card",
-          "static": true,
-          "settings": {
-            "horizontal_alignment": "flex-start",
-            "vertical_alignment": "flex-start",
-            "placement": "below_image",
-            "border": "none",
-            "border_width": 1,
-            "border_opacity": 100,
-            "border_radius": 0
-          },
-          "blocks": {
-            "collection-card-image": {
-              "type": "_collection-card-image",
-              "name": "t:names.collection_card_image",
-              "static": true,
-              "settings": {
-                "image_ratio": "square"
-              }
-            },
-            "collection-title": {
-              "type": "collection-title",
-              "name": "t:names.collection_title",
-              "settings": {
-                "type_preset": "rte",
-                "font": "var(--font-body--family)",
-                "font_size": "",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "wrap": "pretty",
-                "width": "fit-content",
-                "max_width": "normal",
-                "alignment": "left",
-                "background": true,
-                "background_color": "#ffffff",
-                "padding-block-start": 4,
-                "padding-block-end": 4,
-                "padding-inline-start": 8,
-                "padding-inline-end": 8
-              }
-            }
-          },
-          "block_order": [
-            "collection-title"
-          ]
-        }
-      },
-      "block_order": [
-        "collection_heading"
-      ],
-      "settings": {
-        "hide_empty_collections": true,
-        "layout_type": "grid",
-        "columns": 4,
-        "mobile_columns": "2",
-        "section_width": "page-width",
-        "padding-block-start": 42,
-        "padding-block-end": 20
-      }
-    },
-    "shopping_faq": {
-      "type": "section",
-      "blocks": {
-        "faq_title": {
-          "type": "text",
-          "settings": {
-            "text": "<h2>Order and delivery help</h2>",
-            "type_preset": "h3"
-          }
-        },
-        "faq_accordion": {
-          "type": "accordion",
-          "settings": {
-            "icon": "plus",
-            "dividers": true,
-            "type_preset": "paragraph"
-          },
-          "blocks": {
-            "ingredients": {
-              "type": "_accordion-row",
-              "settings": {
-                "heading": "Where can I check ingredients and directions?"
-              },
-              "blocks": {
-                "answer": {
-                  "type": "text",
-                  "settings": {
-                    "text": "<p>Start with the product details and check the directions on the packaging before use.</p>"
-                  }
-                }
-              },
-              "block_order": [
-                "answer"
-              ]
-            },
-            "shipping": {
-              "type": "_accordion-row",
-              "settings": {
-                "heading": "Where can I see shipping charges?"
-              },
-              "blocks": {
-                "answer": {
-                  "type": "text",
-                  "settings": {
-                    "text": "<p>Enter your delivery address at checkout to see the shipping options and charges for your order.</p>"
-                  }
-                }
-              },
-              "block_order": [
-                "answer"
-              ]
-            },
-            "order": {
-              "type": "_accordion-row",
-              "settings": {
-                "heading": "How do I track my order?"
-              },
-              "blocks": {
-                "answer": {
-                  "type": "text",
-                  "settings": {
-                    "text": "<p>Open your order confirmation email and follow the link to the order status page. When tracking is available, it appears there.</p>"
-                  }
-                }
-              },
-              "block_order": [
-                "answer"
-              ]
-            },
-            "returns": {
-              "type": "_accordion-row",
-              "settings": {
-                "heading": "How do I request help with a return?"
-              },
-              "blocks": {
-                "answer": {
-                  "type": "text",
-                  "settings": {
-                    "text": "<p>Use the Contact us link below and include your order number and the item you need help with. If a returns policy is listed in the footer, check its eligibility and instructions before sending anything back.</p>",
-                    "type_preset": "rte",
-                    "width": "100%",
-                    "max_width": "normal",
-                    "alignment": "left"
-                  }
-                }
-              },
-              "block_order": [
-                "answer"
-              ]
-            }
-          },
-          "block_order": [
-            "order",
-            "shipping",
-            "returns",
-            "ingredients"
-          ]
-        }
-      },
-      "block_order": [
-        "faq_title",
-        "faq_accordion"
-      ],
-      "settings": {
-        "section_width": "page-width",
-        "content_direction": "column",
-        "gap": 16,
-        "padding-block-start": 22,
-        "padding-block-end": 58,
-        "anchor": "order-help"
-      }
-    },
-    "about_clixsonveda": {
-      "type": "section",
-      "settings": {
-        "content_direction": "row",
-        "vertical_on_mobile": true,
-        "horizontal_alignment_flex_direction_column": "flex-start",
-        "vertical_alignment_flex_direction_column": "flex-start",
-        "section_width": "page-width",
-        "gap": 30,
-        "anchor": "about-clixsonveda",
-        "horizontal_alignment": "space-between",
-        "vertical_alignment": "flex-start",
-        "background_color": "#f5f5f5",
-        "padding-block-start": 58,
-        "padding-block-end": 58
-      },
-      "blocks": {
-        "story_title": {
-          "type": "group",
-          "settings": {
-            "content_direction": "column",
-            "vertical_on_mobile": true,
-            "horizontal_alignment_flex_direction_column": "flex-start",
-            "vertical_alignment_flex_direction_column": "flex-start",
-            "width": "fill",
-            "width_mobile": "fill",
-            "height": "fit",
-            "gap": 12
-          },
-          "blocks": {
-            "heading": {
-              "type": "text",
-              "settings": {
-                "text": "<h2>About Clixsonveda</h2>",
-                "type_preset": "h2",
-                "width": "100%",
-                "max_width": "normal",
-                "alignment": "left"
-              }
-            }
-          },
-          "block_order": [
-            "heading"
-          ]
-        },
-        "story_content": {
-          "type": "group",
-          "settings": {
-            "content_direction": "column",
-            "vertical_on_mobile": true,
-            "horizontal_alignment_flex_direction_column": "flex-start",
-            "vertical_alignment_flex_direction_column": "flex-start",
-            "width": "fill",
-            "width_mobile": "fill",
-            "height": "fit",
-            "gap": 12
-          },
-          "blocks": {
-            "story": {
-              "type": "text",
-              "settings": {
-                "text": "<p>Clixsonveda grew out of a simple question: how do you choose Ayurvedic products for an ordinary day? We are building a store around the details that help you decide, from the ingredients in a pack to how you use and store it.</p>",
-                "type_preset": "rte",
-                "width": "100%",
-                "max_width": "normal",
-                "alignment": "left"
-              }
-            },
-            "guide": {
-              "type": "button",
-              "settings": {
-                "label": "Explore the ingredient guide",
-                "link": "/#ingredients",
-                "style_class": "button-unstyled",
-                "width": "fit-content",
-                "width_mobile": "fit-content"
-              }
-            }
-          },
-          "block_order": [
-            "story",
-            "guide"
-          ]
-        }
-      },
-      "block_order": [
-        "story_title",
-        "story_content"
+        "block1",
+        "block2",
+        "block3",
+        "block4"
       ]
     },
-    "editorial_guides": {
-      "type": "editorial-links",
+    "brandticker": {
+      "type": "cv-marquee",
+      "settings": {
+        "label": "Clixsonveda campaign messages",
+        "speed": 40,
+        "direction": "left",
+        "inverted": true
+      },
       "blocks": {
-        "story": {
+        "block1": {
+          "type": "message",
+          "settings": {
+            "text": "Ayurveda for every day"
+          }
+        },
+        "block2": {
+          "type": "message",
+          "settings": {
+            "text": "Amla, tulsi and turmeric"
+          }
+        },
+        "block3": {
+          "type": "message",
+          "settings": {
+            "text": "Explore our ingredient edits"
+          }
+        },
+        "block4": {
+          "type": "message",
+          "settings": {
+            "text": "Make time for your rituals"
+          }
+        }
+      },
+      "block_order": [
+        "block1",
+        "block2",
+        "block3",
+        "block4"
+      ]
+    },
+    "featured": {
+      "type": "cv-discovery",
+      "settings": {
+        "heading": "",
+        "layout": "campaign",
+        "anchor": "shop-by-category"
+      },
+      "blocks": {
+        "block1": {
           "type": "tile",
           "settings": {
-            "heading": "Our story",
-            "description": "Why we started Clixsonveda.",
-            "destination": "story"
+            "title": "New Arrivals",
+            "photograph": "amla",
+            "cta": "Explore",
+            "link": "/collections/all?sort_by=created-descending"
           }
         },
-        "ingredients": {
+        "block2": {
           "type": "tile",
           "settings": {
-            "heading": "Read the label",
-            "description": "What to look for before you choose a product.",
-            "destination": "ingredients"
+            "title": "Bestsellers",
+            "photograph": "tulsi",
+            "cta": "Explore",
+            "link": "/collections/all?sort_by=best-selling"
+          }
+        },
+        "block3": {
+          "type": "tile",
+          "settings": {
+            "title": "Daily Wellness",
+            "photograph": "rituals",
+            "cta": "Explore",
+            "link": "/#shop-by-routine"
+          }
+        },
+        "block4": {
+          "type": "tile",
+          "settings": {
+            "title": "Herbal Essentials",
+            "photograph": "roots",
+            "cta": "Explore",
+            "link": "/search?type=product&q=herbal"
           }
         }
       },
       "block_order": [
-        "story",
-        "ingredients"
-      ],
-      "settings": {}
+        "block1",
+        "block2",
+        "block3",
+        "block4"
+      ]
+    },
+    "timedoffer": {
+      "type": "cv-offer",
+      "settings": {
+        "enabled": false,
+        "heading": "Limited-time offer"
+      }
+    },
+    "bestsellers": {
+      "type": "cv-collection-rail",
+      "settings": {
+        "heading": "Bestsellers",
+        "columns": 4,
+        "limit": 10
+      }
+    },
+    "arrivals": {
+      "type": "cv-collection-rail",
+      "settings": {
+        "heading": "New Arrivals",
+        "columns": 4,
+        "limit": 10
+      }
+    },
+    "everyday": {
+      "type": "cv-discovery",
+      "settings": {
+        "heading": "Crafted for Every Day",
+        "layout": "editorial"
+      },
+      "blocks": {
+        "block1": {
+          "type": "tile",
+          "settings": {
+            "title": "Botanical ingredients",
+            "photograph": "tulsi",
+            "link": "/search?type=product&q=herbal"
+          }
+        },
+        "block2": {
+          "type": "tile",
+          "settings": {
+            "title": "Herbal infusions",
+            "photograph": "tea",
+            "link": "/search?type=product&q=herbal+infusions"
+          }
+        },
+        "block3": {
+          "type": "tile",
+          "settings": {
+            "title": "Daily rituals",
+            "photograph": "rituals",
+            "link": "/#shop-by-routine"
+          }
+        }
+      },
+      "block_order": [
+        "block1",
+        "block2",
+        "block3"
+      ]
+    },
+    "trending": {
+      "type": "cv-collection-rail",
+      "settings": {
+        "heading": "Trending Now",
+        "columns": 5,
+        "limit": 10
+      }
+    },
+    "handpicked": {
+      "type": "cv-handpicked",
+      "settings": {
+        "heading": "Hand Picked Collections",
+        "columns": 4,
+        "limit": 8
+      },
+      "blocks": {
+        "block1": {
+          "type": "collection",
+          "settings": {
+            "title": "Amla"
+          }
+        },
+        "block2": {
+          "type": "collection",
+          "settings": {
+            "title": "Tulsi"
+          }
+        },
+        "block3": {
+          "type": "collection",
+          "settings": {
+            "title": "Turmeric"
+          }
+        },
+        "block4": {
+          "type": "collection",
+          "settings": {
+            "title": "Botanical Roots"
+          }
+        },
+        "block5": {
+          "type": "collection",
+          "settings": {
+            "title": "Herbal Infusions"
+          }
+        }
+      },
+      "block_order": [
+        "block1",
+        "block2",
+        "block3",
+        "block4",
+        "block5"
+      ]
+    },
+    "occasions": {
+      "type": "cv-discovery",
+      "settings": {
+        "heading": "Shop by Routine",
+        "layout": "featured",
+        "anchor": "shop-by-routine"
+      },
+      "blocks": {
+        "block1": {
+          "type": "tile",
+          "settings": {
+            "title": "Morning Rituals",
+            "photograph": "amla",
+            "link": "/search?type=product&q=morning"
+          }
+        },
+        "block2": {
+          "type": "tile",
+          "settings": {
+            "title": "Daily Essentials",
+            "photograph": "turmeric",
+            "link": "/search?type=product&q=daily"
+          }
+        },
+        "block3": {
+          "type": "tile",
+          "settings": {
+            "title": "Evening Rituals",
+            "photograph": "tea",
+            "link": "/search?type=product&q=evening"
+          }
+        },
+        "block4": {
+          "type": "tile",
+          "settings": {
+            "title": "Herbal Kitchen",
+            "photograph": "roots",
+            "link": "/search?type=product&q=herbal"
+          }
+        }
+      },
+      "block_order": [
+        "block1",
+        "block2",
+        "block3",
+        "block4"
+      ]
+    },
+    "creators": {
+      "type": "cv-creators",
+      "settings": {
+        "heading": "Clixsonveda in Everyday Life"
+      }
+    },
+    "benefits": {
+      "type": "clix-benefits",
+      "settings": {},
+      "blocks": {
+        "block1": {
+          "type": "benefit",
+          "settings": {
+            "icon": "truck",
+            "title": "Delivery options",
+            "note": "See available delivery options at checkout"
+          }
+        },
+        "block2": {
+          "type": "benefit",
+          "settings": {
+            "icon": "lock",
+            "title": "Shopify checkout",
+            "note": "Complete your order through Shopify"
+          }
+        },
+        "block3": {
+          "type": "benefit",
+          "settings": {
+            "icon": "chat",
+            "title": "Order support",
+            "note": "Contact Clixsonveda for help",
+            "link": "/#clixsonveda-support"
+          }
+        }
+      },
+      "block_order": [
+        "block1",
+        "block2",
+        "block3"
+      ]
+    },
+    "about": {
+      "type": "cv-about",
+      "settings": {
+        "heading": "About Clixsonveda",
+        "content": "<p>Clixsonveda brings Ayurveda into everyday routines. Explore our ingredient edits, from amla and tulsi to turmeric, and find ways to make them part of your day.</p>"
+      }
     }
   },
   "order": [
-    "hero_jVaWmY",
-    "shopping_support",
-    "shop_by_need",
-    "product_list_fa6P9H",
-    "editorial_guides",
-    "about_clixsonveda",
-    "ritual_note",
-    "shopping_faq"
+    "campaign",
+    "brandticker",
+    "featured",
+    "timedoffer",
+    "bestsellers",
+    "arrivals",
+    "everyday",
+    "trending",
+    "handpicked",
+    "occasions",
+    "creators",
+    "benefits",
+    "about"
   ]
 }

@@ -1,0 +1,91 @@
+{% doc %}
+  Outputs a merchant image or a bundled Clixsonveda campaign image.
+  @param {image} [image] - Optional merchant desktop photo.
+  @param {image} [mobile] - Optional merchant mobile photo.
+  @param {string} [photograph] - Bundled campaign or ingredient image key.
+  @param {string} [alt] - Descriptive alternative text.
+  @param {string} [sizes] - Responsive desktop sizes.
+  @param {boolean} [eager] - Prioritize the first campaign photo.
+  @param {number} [focal_y] - Focal point for stock imagery.
+{% enddoc %}
+{%- liquid
+  assign loading = 'lazy'
+  assign priority = 'auto'
+  if eager
+    assign loading = 'eager'
+    assign priority = 'high'
+  endif
+  assign image = image | default: mobile
+  assign alt = alt | default: image.alt
+  assign sizes = sizes | default: '(min-width: 990px) 25vw, 50vw'
+  assign focal_y = focal_y | default: 50
+  case photograph
+    when 'hero'
+      assign source = 'clix-campaign-wide.webp'
+      assign stock_alt = 'Clixsonveda campaign with amla, tulsi and turmeric'
+      assign source_width = 2098
+      assign source_height = 749
+    when 'hero_mobile'
+      assign source = 'clix-campaign-mobile.webp'
+      assign stock_alt = 'Clixsonveda campaign with amla, tulsi and turmeric'
+      assign source_width = 760
+      assign source_height = 670
+    when 'amla'
+      assign source = 'clix-botanical-amla.webp'
+      assign stock_alt = 'Fresh amla fruit'
+      assign source_width = 412
+      assign source_height = 412
+    when 'tulsi'
+      assign source = 'clix-botanical-tulsi.webp'
+      assign stock_alt = 'Fresh tulsi leaves and flowers'
+      assign source_width = 412
+      assign source_height = 412
+    when 'turmeric'
+      assign source = 'clix-botanical-turmeric.webp'
+      assign stock_alt = 'Turmeric roots and ground turmeric'
+      assign source_width = 412
+      assign source_height = 412
+    when 'roots'
+      assign source = 'clix-botanical-roots.webp'
+      assign stock_alt = 'Botanical roots with a wooden bowl'
+      assign source_width = 412
+      assign source_height = 412
+    when 'tea'
+      assign source = 'clix-botanical-tea.webp'
+      assign stock_alt = 'Herbal infusion and natural ingredients'
+      assign source_width = 412
+      assign source_height = 412
+    when 'rituals'
+      assign source = 'clix-botanical-rituals.webp'
+      assign stock_alt = 'An herbal infusion poured into a clay cup'
+      assign source_width = 412
+      assign source_height = 412
+    when 'amla_campaign'
+      assign source = 'clix-packshot-amla.webp'
+      assign stock_alt = 'Clixsonveda amla campaign artwork'
+      assign source_width = 540
+      assign source_height = 540
+    when 'tulsi_campaign'
+      assign source = 'clix-packshot-tulsi.webp'
+      assign stock_alt = 'Clixsonveda tulsi campaign artwork'
+      assign source_width = 540
+      assign source_height = 540
+    when 'turmeric_campaign'
+      assign source = 'clix-packshot-turmeric.webp'
+      assign stock_alt = 'Clixsonveda turmeric campaign artwork'
+      assign source_width = 540
+      assign source_height = 540
+  endcase
+-%}
+{%- if image != blank -%}
+  <picture>
+    {%- if mobile != blank -%}
+      <source media="(max-width: 989px)" sizes="100vw" srcset="{{ mobile | image_url: width: 480 }} 480w, {{ mobile | image_url: width: 800 }} 800w, {{ mobile | image_url: width: 1200 }} 1200w">
+    {%- endif -%}
+    {{ image | image_url: width: 1800 | image_tag: widths: '360, 480, 640, 800, 1000, 1200, 1500, 1800', sizes: sizes, loading: loading, fetchpriority: priority, alt: alt }}
+  </picture>
+{%- elsif source != blank -%}
+  <img src="{{ source | asset_url }}" width="{{ source_width }}" height="{{ source_height }}"
+    alt="{{ alt | default: stock_alt | escape }}" style="object-position: 50% {{ focal_y }}%"
+    loading="{{ loading }}" fetchpriority="{{ priority }}">
+{%- endif -%}

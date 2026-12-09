@@ -1,0 +1,143 @@
+
+.clix-store {
+  --clix-ink: #000000;
+  --clix-muted: rgb(0 0 0 / 64%);
+  --clix-paper: #ffffff;
+  --clix-accent: #000000;
+  --clix-line: rgb(0 0 0 / 18%);
+  --clix-sale: #000000;
+  --clix-max: 144rem;
+  --clix-gutter: clamp(1.6rem, 4vw, 5.6rem);
+  --clix-serif: var(--font-body-family);
+}
+.clix-store [hidden] { display: none !important; }
+.clix-store .page-width { max-width: var(--clix-max); }
+.clix-wrap { width: min(100%, var(--clix-max)); margin-inline: auto; padding-inline: var(--cv-gutter); }
+.clix-store .header-wrapper { border-color: var(--clix-line); }
+.clix-store .header { min-height: 7.4rem; }
+.clix-store .header__heading-link .h2, .clix-wordmark { color: var(--clix-ink); font: 400 clamp(2.2rem, 3vw, 3.2rem)/1 var(--clix-serif); letter-spacing: -.035em; }
+.clix-store .header__menu-item { font-weight: 650; }
+.clix-store .header__icons { gap: .2rem; }
+html.clix-wishlist-open { overflow: hidden; }
+.clix-store .header__search .search-modal {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  justify-content: flex-end;
+  align-items: stretch;
+  height: 100dvh;
+  min-height: 0;
+  background: transparent;
+}
+.clix-store .header__search .modal-overlay { position: absolute; inset: 0; background: rgb(0 0 0 / .48); }
+.clix-store .header__search .modal-overlay::after { display: none; }
+.clix-store .header__search .search-modal__content {
+  position: relative;
+  inset: auto;
+  width: min(46rem, 100vw);
+  height: 100%;
+  display: block;
+  padding: 1.8rem 5.2rem 2rem 1.6rem;
+  background: #fff;
+  overflow: auto;
+}
+.clix-store .header__search details[open] .search-modal__content { animation: clix-drawer-enter .22s ease-out; }
+.clix-store .header__search .search-modal__close-button { position: absolute; top: 2rem; right: .8rem; }
+.clix-store .header__search .predictive-search--header { position: relative; inset: auto; width: 100%; margin-top: 1rem; }
+.clix-store .header__search .predictive-search__results-groups-wrapper { flex-direction: column; }
+.clix-store .predictive-search__item { padding-block: .85rem; }
+.clix-store .announcement-bar__message { min-height: 3.4rem; padding-block: .5rem; font-size: 1.25rem; letter-spacing: .03em; }
+.clix-store .footer { border-top: .1rem solid var(--clix-line); }
+.clix-store .footer-block__heading { font-size: 1.65rem; }
+.clix-store .footer-block__details-content a { text-underline-offset: .28em; }
+.clix-store .footer .field { max-width: 39rem; }
+.clix-store .product-card-wrapper { position: relative; }
+.clix-store .product-card-wrapper .card__inner { background: var(--clix-paper); }
+.clix-store .product-card-wrapper .card__content { text-align: start; }
+.clix-store .product-card-wrapper .card__heading { font-size: clamp(1.4rem, 1.2vw, 1.7rem); font-weight: 650; line-height: 1.3; }
+.clix-store .product-card-wrapper .price__sale .price-item--sale, .clix-store .product__info-container .price__sale .price-item--sale { color: var(--clix-sale); font-weight: 650; }
+.clix-store .quick-add__submit { --border-opacity: 1; min-height: 4.4rem; font-size: 1.3rem; }
+.clix-heart { display: inline-grid; place-items: center; width: 4.4rem; height: 4.4rem; padding: 0; border: 0; color: var(--clix-accent); background: transparent; cursor: pointer; }
+.clix-heart svg { width: 2rem; height: 2rem; }
+.clix-heart[aria-pressed=true] svg { fill: currentColor; }
+.clix-store .product-card-wrapper > .clix-wishlist-save {
+  position: absolute;
+  z-index: 3;
+  inset: .8rem .8rem auto auto;
+  color: var(--clix-accent);
+  background: #fff;
+  border-radius: 50%;
+  border: .1rem solid var(--clix-line);
+}
+.clix-breadcrumbs { display: flex; align-items: baseline; flex-wrap: wrap; gap: .7rem; padding-top: 1rem; color: var(--clix-muted); font-size: 1.25rem; }
+.clix-breadcrumbs a { color: inherit; text-underline-offset: .2em; }
+.clix-store .collection-hero__title { font: 400 clamp(3rem, 5vw, 6rem)/1.05 var(--clix-serif); letter-spacing: -.04em; }
+.clix-collection-count { display: block; margin-top: .8rem; color: var(--clix-muted); font: inherit; font-family: var(--font-body-family); font-size: 1.45rem; letter-spacing: 0; }
+.clix-store .product__title h1 { font: 400 clamp(3.1rem, 4.6vw, 5.6rem)/1.04 var(--clix-serif); letter-spacing: -.045em; }
+.clix-product-details { border-top: .1rem solid var(--clix-line); }
+.clix-product-details details { border-bottom: .1rem solid var(--clix-line); }
+.clix-product-details summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.25rem 0; font-weight: 650; }
+.clix-product-details summary span::after { content: '+'; }
+.clix-product-details details[open] summary span::after { content: '−'; }
+.clix-product-details .rte { padding-bottom: 1.2rem; }
+.clix-sticky-buy { display: none; }
+.clix-store .drawer__inner { width: min(46rem, 100vw); max-width: 100vw; }
+.clix-store .drawer__header { border-bottom: .1rem solid var(--clix-line); }
+.clix-store .drawer__heading { font: 400 2.8rem/1.12 var(--clix-serif); }
+.clix-drawer-message { margin: 0 0 1rem; color: var(--clix-muted); font-size: 1.3rem; }
+.clix-drawer-view { display: block; margin-top: 1rem; text-align: center; color: var(--clix-accent); text-underline-offset: .3em; }
+.clix-cart-recommendations { padding-bottom: 1rem; font-size: 1.25rem; }
+.clix-cart-recommendations h3 { font-size: 1.4rem; margin: 0; }
+.clix-cart-recommendations ul { margin: .4rem 0 0; padding-inline-start: 1.8rem; }
+.clix-cart-recommendations a { color: var(--clix-accent); }
+.clix-product-trust { padding: 1.1rem 1.3rem; background: var(--clix-paper); color: var(--clix-muted); }
+.clix-wishlist {
+  inset: 0 0 0 auto;
+  width: min(46rem, 100vw);
+  max-width: 100%;
+  height: 100dvh;
+  max-height: 100%;
+  padding: 0;
+  margin: 0 0 0 auto;
+  border: 0;
+  color: var(--clix-ink);
+  background: #fff;
+  overflow: auto;
+}
+.clix-wishlist::backdrop { background: rgb(0 0 0 / .48); }
+.clix-wishlist[open] { animation: clix-drawer-enter .22s ease-out; }
+@keyframes clix-drawer-enter { from { transform: translateX(100%); } to { transform: translateX(0); } }
+.clix-wishlist__head { position: sticky; top: 0; display: flex; align-items: center; justify-content: space-between; background: #fff; padding: 1.25rem 1.6rem; border-bottom: .1rem solid var(--clix-line); }
+.clix-wishlist__head h2 { margin: 0; font: 400 2.8rem/1 var(--clix-serif); }
+.clix-wishlist__body { padding: 1.6rem; }
+.clix-wishlist__body ul { list-style: none; padding: 0; margin: 0; }
+.clix-wishlist__item { display: grid; grid-template-columns: 7rem minmax(0, 1fr) auto; gap: 1.1rem; padding: 1.2rem 0; border-bottom: .1rem solid var(--clix-line); }
+.clix-wishlist__item img { width: 7rem; height: 7rem; object-fit: cover; background: var(--clix-paper); }
+.clix-wishlist__item a { color: var(--clix-ink); }
+.clix-wishlist__actions { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem; margin-top: .8rem; }
+.clix-wishlist__actions .button { min-width: 0; min-height: 4rem; padding-inline: 1.1rem; font-size: 1.2rem; }
+.clix-wishlist__status { color: var(--clix-muted); font-size: 1.35rem; }
+.clix-wishlist__body > .button { margin-top: 1.8rem; }
+.clix-wishlist__remove { border: 0; background: transparent; padding: .4rem; min-width: 4.4rem; min-height: 4.4rem; color: var(--clix-accent); align-self: start; cursor: pointer; text-decoration: underline; font: inherit; font-size: 1.25rem; }
+@media (max-width: 749px) {
+  .clix-sticky-buy:not([hidden]) {
+    position: fixed;
+    z-index: 4;
+    inset: auto 0 0;
+    display: flex;
+    justify-content: space-between;
+    gap: .8rem;
+    align-items: center;
+    padding: .9rem max(1.6rem, env(safe-area-inset-right)) max(.9rem, env(safe-area-inset-bottom)) max(1.6rem, env(safe-area-inset-left));
+    background: #fff;
+    border-top: .1rem solid var(--clix-line);
+  }
+  .clix-sticky-buy span { display: block; }
+  .clix-sticky-buy__title { max-width: 38vw; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 1.25rem; }
+  .clix-sticky-buy .button { min-width: 0; min-height: 4.4rem; padding-inline: 1.4rem; }
+  .clix-store:has(.clix-sticky-buy:not([hidden])) .footer { padding-bottom: max(7rem, env(safe-area-inset-bottom)); }
+  .clix-store:has(.drawer.active, .clix-wishlist[open]) .clix-sticky-buy { visibility: hidden; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .clix-wishlist[open], .clix-store .header__search details[open] .search-modal__content { animation: none; }
+}

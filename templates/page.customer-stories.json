@@ -1,0 +1,19 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "settings": {
+        "padding_top": 36,
+        "padding_bottom": 0
+      }
+    },
+    "stories": {
+      "type": "cv-creators",
+      "settings": {
+        "heading": "",
+        "layout": "grid"
+      }
+    }
+  },
+  "order": ["main", "stories"]
+}

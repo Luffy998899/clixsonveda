@@ -1,0 +1,83 @@
+{%- capture collections_markup -%}
+  {%- for block in section.blocks -%}
+    {%- assign source = block.settings.collection -%}
+    {%- if source.products_count == 0 or source == blank -%}{%- continue -%}{%- endif -%}
+    {%- assign heading = block.settings.title | default: source.title -%}
+    {%- assign rail_id = 'Handpicked-' | append: block.id -%}
+    <div class="cv-handpicked__collection" {{ block.shopify_attributes }}>
+      <div class="cv-section-head"><h3>{{ heading | escape }}</h3><a class="cv-text-link" href="{{ source.url }}">View all</a></div>
+      {% render 'cv-product-rail', products: source.products, limit: section.settings.limit, columns: section.settings.columns, rail_id: rail_id, heading: heading %}
+    </div>
+  {%- endfor -%}
+{%- endcapture -%}
+{%- if collections_markup != blank -%}
+  {% render 'clix-shop-rail-assets' %}
+  <div class="cv-wrap cv-section-space cv-handpicked">
+    {% render 'cv-section-heading', heading: section.settings.heading %}
+    {{ collections_markup }}
+  </div>
+{%- elsif request.design_mode -%}
+  <div class="cv-wrap cv-section-space">Assign a collection with published products to show a hand-picked rail.</div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Hand-picked collections",
+  "class": "cv-section",
+  "max_blocks": 6,
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Hand Picked Collections"
+    },
+    {
+      "type": "range",
+      "id": "limit",
+      "label": "Products to load",
+      "min": 4,
+      "max": 24,
+      "step": 1,
+      "default": 8
+    },
+    {
+      "type": "range",
+      "id": "columns",
+      "label": "Visible desktop columns",
+      "min": 3,
+      "max": 6,
+      "step": 1,
+      "default": 4
+    }
+  ],
+  "blocks": [
+    {
+      "type": "collection",
+      "name": "Collection rail",
+      "settings": [
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Collection"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Override heading"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hand-picked collections",
+      "blocks": [
+        {
+          "type": "collection"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

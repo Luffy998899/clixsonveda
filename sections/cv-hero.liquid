@@ -1,0 +1,298 @@
+{%- capture slides -%}
+  {%- assign slide_count = 0 -%}
+  {%- for block in section.blocks -%}
+    {%- if block.settings.desktop == blank and block.settings.mobile == blank and block.settings.photograph == 'none' -%}{%- continue -%}{%- endif -%}
+    {%- assign slide_count = slide_count | plus: 1 -%}
+    {%- assign desktop_class = 'cv-hero__media' -%}
+    {%- if block.settings.desktop == blank and block.settings.mobile == blank and block.settings.mobile_photo != 'none' -%}
+      {%- assign desktop_class = 'cv-hero__media cv-hero__media--desktop' -%}
+    {%- endif -%}
+    {%- assign desktop_sizes = '(min-width: 990px) 60vw, 100vw' -%}
+    {%- if block.settings.placement == 'overlay' -%}{%- assign desktop_sizes = '100vw' -%}{%- endif -%}
+    {%- assign eager = false -%}
+    {%- if slide_count == 1 -%}{%- assign eager = true -%}{%- endif -%}
+    <article id="Campaign-{{ block.id }}" class="cv-hero__slide{% if block.settings.placement == 'overlay' %} cv-hero__slide--overlay{% endif %}" role="group" aria-roledescription="slide" aria-label="Campaign {{ slide_count }}"{% if slide_count > 1 %} hidden{% endif %} {{ block.shopify_attributes }}>
+      <div class="{{ desktop_class }}">
+        {% render 'cv-photo', image: block.settings.desktop, mobile: block.settings.mobile, photograph: block.settings.photograph, alt: block.settings.alt, sizes: desktop_sizes, eager: eager, focal_y: block.settings.focal_y %}
+      </div>
+      {% if desktop_class contains '--desktop' %}
+        <div class="cv-hero__media cv-hero__media--mobile">
+          {% render 'cv-photo', photograph: block.settings.mobile_photo, alt: block.settings.alt, sizes: '100vw', eager: eager, focal_y: block.settings.focal_y %}
+        </div>
+      {% endif %}
+      {%- if block.settings.heading != blank or block.settings.caption != blank or block.settings.eyebrow != blank or block.settings.cta != blank -%}
+        <div class="cv-hero__copy">
+          {% if block.settings.eyebrow != blank %}<p class="cv-eyebrow">{{ block.settings.eyebrow | escape }}</p>{% endif %}
+          {% if block.settings.heading != blank %}<h2>{{ block.settings.heading | escape }}</h2>{% endif %}
+          {% if block.settings.caption != blank %}<p class="cv-hero__caption">{{ block.settings.caption | escape }}</p>{% endif %}
+          {% if block.settings.cta != blank %}
+            {%- assign shop_all_url = routes.all_products_collection_url -%}
+            <a class="cv-button" href="{{ block.settings.url | default: shop_all_url }}">{{ block.settings.cta | escape }}</a>
+          {% endif %}
+        </div>
+      {%- endif -%}
+    </article>
+  {%- endfor -%}
+{%- endcapture -%}
+{%- if slide_count > 0 -%}
+  <cv-hero class="cv-hero" role="region" aria-roledescription="carousel" aria-label="Ayurveda campaigns" style="--cv-slide-ms: {{ section.settings.interval | times: 1000 }}" data-autoplay="{{ section.settings.autoplay }}">
+    <div class="cv-hero__stage" id="Campaigns-{{ section.id }}" data-cv-stage>{{ slides }}</div>
+    {%- if slide_count > 1 -%}
+      <div class="cv-hero__controls" data-cv-controls hidden>
+        <button type="button" class="cv-icon-button" aria-label="Previous campaign" aria-controls="Campaigns-{{ section.id }}" data-cv-prev>{% render 'cv-icon', name: 'previous' %}</button>
+        <div class="cv-hero__dots" role="group" aria-label="Choose campaign">
+          {% for number in (1..slide_count) %}
+            <button class="cv-icon-button cv-dot" type="button" data-cv-slide="{{ forloop.index0 }}" aria-label="Campaign {{ number }}" aria-current="{% if forloop.first %}true{% else %}false{% endif %}"><span></span></button>
+          {% endfor %}
+        </div>
+        <button type="button" class="cv-icon-button" aria-label="Next campaign" aria-controls="Campaigns-{{ section.id }}" data-cv-next>{% render 'cv-icon', name: 'next' %}</button>
+        {% if section.settings.autoplay %}{% render 'cv-motion-button', label: 'campaign rotation' %}{% endif %}
+        <span class="visually-hidden" data-cv-slide-status aria-live="polite"></span>
+      </div>
+    {%- endif -%}
+  </cv-hero>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Ayurveda campaigns",
+  "class": "cv-section",
+  "limit": 1,
+  "max_blocks": 4,
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "autoplay",
+      "label": "Rotate automatically",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "interval",
+      "label": "Time per slide",
+      "min": 3,
+      "max": 12,
+      "step": 1,
+      "default": 5,
+      "unit": "s"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Campaign",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "desktop",
+          "label": "Desktop image"
+        },
+        {
+          "type": "image_picker",
+          "id": "mobile",
+          "label": "Mobile image"
+        },
+        {
+          "type": "select",
+          "id": "photograph",
+          "label": "Bundled campaign image",
+          "options": [
+            {
+              "value": "none",
+              "label": "Choose an image"
+            },
+            {
+              "value": "hero",
+              "label": "Wide Clixsonveda campaign"
+            },
+            {
+              "value": "hero_mobile",
+              "label": "Mobile Clixsonveda campaign"
+            },
+            {
+              "value": "amla",
+              "label": "Amla ingredient"
+            },
+            {
+              "value": "tulsi",
+              "label": "Tulsi ingredient"
+            },
+            {
+              "value": "turmeric",
+              "label": "Turmeric ingredient"
+            },
+            {
+              "value": "roots",
+              "label": "Botanical roots"
+            },
+            {
+              "value": "tea",
+              "label": "Herbal infusion"
+            },
+            {
+              "value": "rituals",
+              "label": "Daily ritual"
+            },
+            {
+              "value": "amla_campaign",
+              "label": "Amla campaign"
+            },
+            {
+              "value": "tulsi_campaign",
+              "label": "Tulsi campaign"
+            },
+            {
+              "value": "turmeric_campaign",
+              "label": "Turmeric campaign"
+            }
+          ],
+          "default": "none"
+        },
+        {
+          "type": "select",
+          "id": "mobile_photo",
+          "label": "Bundled mobile image",
+          "options": [
+            {
+              "value": "none",
+              "label": "Use desktop image"
+            },
+            {
+              "value": "hero",
+              "label": "Wide Clixsonveda campaign"
+            },
+            {
+              "value": "hero_mobile",
+              "label": "Mobile Clixsonveda campaign"
+            },
+            {
+              "value": "amla",
+              "label": "Amla ingredient"
+            },
+            {
+              "value": "tulsi",
+              "label": "Tulsi ingredient"
+            },
+            {
+              "value": "turmeric",
+              "label": "Turmeric ingredient"
+            },
+            {
+              "value": "roots",
+              "label": "Botanical roots"
+            },
+            {
+              "value": "tea",
+              "label": "Herbal infusion"
+            },
+            {
+              "value": "rituals",
+              "label": "Daily ritual"
+            },
+            {
+              "value": "amla_campaign",
+              "label": "Amla campaign"
+            },
+            {
+              "value": "tulsi_campaign",
+              "label": "Tulsi campaign"
+            },
+            {
+              "value": "turmeric_campaign",
+              "label": "Turmeric campaign"
+            }
+          ],
+          "default": "none"
+        },
+        {
+          "type": "range",
+          "id": "focal_y",
+          "label": "Editorial vertical crop",
+          "min": 0,
+          "max": 100,
+          "step": 5,
+          "default": 50,
+          "unit": "%"
+        },
+        {
+          "type": "text",
+          "id": "alt",
+          "label": "Image alt text"
+        },
+        {
+          "type": "text",
+          "id": "eyebrow",
+          "label": "Campaign name"
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading"
+        },
+        {
+          "type": "text",
+          "id": "caption",
+          "label": "Short caption"
+        },
+        {
+          "type": "text",
+          "id": "cta",
+          "label": "Button label"
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "Button link"
+        },
+        {
+          "type": "select",
+          "id": "placement",
+          "label": "Desktop text layout",
+          "options": [
+            {
+              "value": "split",
+              "label": "Split photo and text"
+            },
+            {
+              "value": "overlay",
+              "label": "Text over wide photo"
+            }
+          ],
+          "default": "split"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Ayurveda campaigns",
+      "blocks": [
+        {
+          "type": "slide",
+          "settings": {
+            "photograph": "hero"
+          }
+        },
+        {
+          "type": "slide",
+          "settings": {
+            "photograph": "amla_campaign"
+          }
+        },
+        {
+          "type": "slide",
+          "settings": {
+            "photograph": "tulsi_campaign"
+          }
+        },
+        {
+          "type": "slide",
+          "settings": {
+            "photograph": "turmeric_campaign"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

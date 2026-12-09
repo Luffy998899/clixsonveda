@@ -1,0 +1,115 @@
+
+{% if section.blocks.size > 0 %}
+  <div class="cv-benefits cv-section-space">
+    <ul class="cv-wrap cv-benefits__list" role="list" aria-label="Shopping information">
+      {% for block in section.blocks %}
+        {% if block.settings.title == blank %}{% continue %}{% endif %}
+        <li {{ block.shopify_attributes }}>
+          <span class="clix-benefits__icon" aria-hidden="true">
+            {% case block.settings.icon %}
+              {% when 'lock' %}{{ 'icon-lock.svg' | inline_asset_content }}
+              {% when 'return' %}{{ 'icon-return.svg' | inline_asset_content }}
+              {% when 'chat' %}{{ 'icon-chat-bubble.svg' | inline_asset_content }}
+              {% else %}{{ 'icon-truck.svg' | inline_asset_content }}
+            {% endcase %}
+          </span>
+          <span>
+            {% if block.settings.link != blank %}
+              <a href="{{ block.settings.link }}">{{ block.settings.title | escape }}</a>
+            {% else %}
+              <strong>{{ block.settings.title | escape }}</strong>
+            {% endif %}
+            {% if block.settings.note != blank %}<small>{{ block.settings.note | escape }}</small>{% endif %}
+          </span>
+        </li>
+      {% endfor %}
+    </ul>
+  </div>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Clixsonveda shop benefits",
+  "tag": "section",
+  "class": "clix-section",
+  "settings": [],
+  "max_blocks": 12,
+  "blocks": [
+    {
+      "type": "benefit",
+      "name": "Benefit",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            {
+              "value": "truck",
+              "label": "Shipping"
+            },
+            {
+              "value": "lock",
+              "label": "Checkout"
+            },
+            {
+              "value": "return",
+              "label": "Returns"
+            },
+            {
+              "value": "chat",
+              "label": "Support"
+            }
+          ],
+          "default": "truck"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title"
+        },
+        {
+          "type": "text",
+          "id": "note",
+          "label": "Supporting text"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Optional details link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Clixsonveda shop benefits",
+      "blocks": [
+        {
+          "type": "benefit",
+          "settings": {
+            "title": "Shipping information",
+            "note": "Delivery options at checkout"
+          }
+        },
+        {
+          "type": "benefit",
+          "settings": {
+            "icon": "lock",
+            "title": "Shopify checkout",
+            "note": "Pay through Shopify"
+          }
+        },
+        {
+          "type": "benefit",
+          "settings": {
+            "icon": "chat",
+            "title": "Order support",
+            "note": "See the store contact details"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

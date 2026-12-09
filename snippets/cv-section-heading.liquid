@@ -1,0 +1,12 @@
+{% doc %}
+  Renders a storefront section heading and a linked action.
+  @param {string} heading - Section heading.
+  @param {string} [url] - Destination for the action.
+  @param {string} [link_label] - Label for the action. Defaults to View all.
+{% enddoc %}
+{% if heading != blank or url != blank %}
+  <div class="cv-section-head">
+    {% if heading != blank %}<h2>{{ heading | escape }}</h2>{% endif %}
+    {% if url != blank %}<a class="cv-text-link" href="{{ url }}">{{ link_label | default: 'View all' | escape }}</a>{% endif %}
+  </div>
+{% endif %}
